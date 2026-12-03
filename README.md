@@ -14,6 +14,10 @@ All **Pro features are unlocked free** during the beta period. The app installs 
 
 A page-by-page guide to everything in Aquatic Sentinel, with screenshots, from installing it to automating your tank.
 
+### [🐧 Read the Linux Server Guide (preview)](linux-server.md)
+
+Run Aquatic Sentinel as an always-on server on a Linux PC or Raspberry Pi and open it from a browser on your network. It is a preview: read **What does not work** in the guide first.
+
 > **Note:** Windows may show a SmartScreen warning ("Windows protected your PC") because beta builds are not yet code-signed. Click **More info** → **Run anyway**. This will be resolved before the public release.
 
 ## Highlights
