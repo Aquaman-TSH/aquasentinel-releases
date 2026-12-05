@@ -74,7 +74,7 @@ Lux readings (from a lux meter) are compared with each other, **never against a 
 A reading only gets a verdict if there is something to judge it against, and the app is deliberately cautious here:
 
 - **The animal's own light requirement.** Open an animal on its tank and set its **Light requirement** — a category, or an exact PAR min and max. An exact range **overrides everything else**.
-- **Its Encyclopedia species.** If you've linked the animal to a species, that species' requirement is used.
+- **Its Encyclopedia species.** If you've linked the animal to a species, that species' requirement is used. Plants and **corals** can both carry a PAR minimum and maximum in the [Encyclopedia](15-library.md#encyclopedia), and those numbers become the target for an animal linked to that species.
 - With neither, the number is shown on its own, rather than judged against a range that was never established.
 - **Planted tanks depend on CO₂.** The same PAR that grows carpet plants in an injected tank grows algae in a low-tech one. If the tank's CO₂ state is unknown, no planted target is given at all.
 

@@ -35,8 +35,8 @@ A **master switch** — **Settings → Automation → Enable Automation Engine**
 | Trigger | Use it for |
 |---|---|
 | **Schedule** | A time of day, on the days you choose. |
-| **Water Parameter** | A reading going above or below a value — pick the tank, the parameter, *above* or *below*, and the threshold. |
-| **Device State** | A device going on or off, or staying in a state for a time — *"the return pump has been off for 10 minutes"*. |
+| **Water Parameter** | A reading going above or below a value — pick the tank, the parameter, *above* or *below*, and the threshold. A rule on a temperature reacts to the **live reading**, and the sensors on a tank that has such a rule are checked about every 2 minutes. |
+| **Device State** | A device going on or off, or staying in a state for a time — *"the return pump has been off for 10 minutes"*. Choose **Power draw (watts)** to trigger on the device's power use instead: **less than** or **greater than** a number of watts, **for** a number of minutes — handy for being alerted when a pump stops drawing power. It needs a plug that reports its own watts ([Devices](09-devices.md#plugs-and-power-strips)). |
 
 **Actions — then do these.** Add as many as you like with **+ Add Action**:
 
@@ -107,6 +107,7 @@ Automations also leave entries in the tank [Journal](06-journal.md), so a heater
 - **Rules act only on fresh readings.** If a sensor has gone quiet, a rule that depends on it pauses rather than acting on stale data — and the Dashboard's **Automation errors** box says so.
 - **Bad readings never trigger anything.** A reading the quality check has held back as impossible ([Sensors and probes](09-devices.md#sensors-and-probes)) can't fire a rule.
 - **Locked outlets are skipped** by every rule ([Locking an outlet](09-devices.md#locking-an-outlet-in-place)).
+- **A sensor is never sent an on/off command.** A schedule, automation, voice command or scene aimed at a temperature or other sensor by mistake is refused, instead of causing a false probe-fault alarm.
 - **Test before you trust.** Use **Test**, or the simulation in Advanced mode, to see what a rule would do. A **simulated device** ([Devices](09-devices.md#adding-a-device)) lets you build and rehearse a rule without touching real equipment.
 - **Pair a safety net with every convenience.** A rule that turns a heater off should usually be accompanied by one that warns you.
 

@@ -1,6 +1,6 @@
 # 17. Aquatic Sentinel on Android
 
-An old Android phone or tablet — or a new one — can be a complete, always-on tank controller. The whole app runs **on the phone**: your schedules, automations, alerts and device control keep going with the screen off, with no computer left switched on. And because phones have cameras, you can watch your livestock with the [live tank camera](02-dashboard.md#live-camera).
+An old Android phone or tablet — or a new one — can be a complete, always-on tank controller. The whole app runs **on the phone**: your schedules, automations, alerts and device control keep going with the screen off, with no computer left switched on. And because phones have cameras, you can watch your livestock with the [live tank camera](02-dashboard.md#my-cameras).
 
 ![Aquatic Sentinel on a phone](images/phone-dashboard.png)
 
@@ -24,13 +24,13 @@ Every release is signed with the same key, so an update installs over the top of
 
 1. Open **Aquatic Sentinel** on the phone and tap **START SERVER**.
 2. Tap **Open Graphical Application**. The full app opens in the phone's browser.
-3. From any other phone or computer on your Wi-Fi, open `http://<the phone's Wi-Fi address>:3480` in a browser (the phone's address is in its Wi-Fi network details) — or turn on [remote access](16-remote-access.md) from the phone and reach it from anywhere.
+3. To use it from another phone or computer, turn on [remote access](16-remote-access.md) from the phone and open the link it shows. The app on the phone is served **to that phone only** — another device on your Wi-Fi **cannot** open `http://<the phone's address>:3480` (an earlier version of this manual said it could).
 
 The start screen is a live status panel: it shows whether the server is running, plus CPU, memory and uptime.
 
 - **It runs unattended.** It keeps working with the screen locked and starts itself again after the phone reboots. After an app update it is built to restart on its own; if the notification hasn't come back within a minute, just open the app once.
 - **It controls your devices over your own network.** Add Tuya devices straight from the phone — it can find them on your Wi-Fi. Scenes, schedules, automations, alerts and the Journal all work.
-- **Everything is unlocked** during the beta, the same as on the desktop, and the **Encyclopedia** has the same 217 species.
+- **Everything is unlocked** during the beta, the same as on the desktop, and the **Encyclopedia** has the same 424 species, plants included.
 
 ---
 
@@ -69,10 +69,13 @@ Your data is stored on the phone, and the safest habit is to keep a copy elsewhe
 
 ## What's different on Android
 
-- **Zigbee** and the Windows-only **Bluetooth bridge** aren't available on the phone.
+- **Smart Life sign-in works on the phone**, with two differences ([chapter 9](09-devices.md#sign-in-with-smart-life)). A phone can't scan its own screen, so press **Save QR picture** instead, then in the Smart Life app tap the scan icon, choose the photo or gallery button and pick the saved picture. And Android has no secure store the app can use yet, so **the sign-in is saved on the phone without encryption** — a copy of the database or a backup would carry it, so keep your backups private. The panel says so. This is new and has been tried on **one phone**; it works only on the phone itself, not over remote access.
+- **The same goes for Financial and Family Health on [Home](22-home.md#kept-private):** saved on the phone without encryption, and shown only on the phone, never through remote access.
+- **Zigbee**, the Windows-only **Bluetooth bridge** and the **Bluetooth fallback** for plugs aren't available on the phone.
 - **Voice commands and the wake word** are desktop features and haven't been tried on Android.
 - A **Sentia doser** can be set up and configured from the phone's own browser tab; over remote access you get the read-only card and dose history.
 - Camera pages need a secure connection — on the phone itself use `http://localhost:3480`.
+- **Simple View and Advanced View** work the same as on the desktop ([chapter 1](01-getting-started.md#simple-view-and-advanced-view)); the phone's menu is the ☰ button.
 
 ---
 

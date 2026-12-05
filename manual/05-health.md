@@ -41,7 +41,7 @@ The **Overview** shows, from the top:
 - **The key numbers** — the health score, how many animals, the status breakdown, **Livestock risk**, the **AI assessment** (or *Not run*), and the number of benchmark issues.
 - **Tank health score** — the same 0–100 score as on the tank page, broken into water parameters, maintenance, device uptime and livestock, with a *How to improve it* list in plain words.
 - **AI Health Analysis** — press **Analyze now** (see below).
-- **Recent health entries** — the latest records, with a link to the **AI Diseases diagnosis** if you suspect a specific problem.
+- **Recent health entries** — the latest records, with a link to the **AI photo diagnosis** on [Problems & Diseases](15-library.md#problems--diseases) if you suspect a specific problem.
 
 ---
 
@@ -59,7 +59,7 @@ On the **Livestock** tab each inhabitant has a card with a status pill — *Heal
 | **Observation / note** | Describe it in your own words. |
 | **Treatment** | What you did — aquarium salt, a medication, a water change. |
 | **Size and weight** | Track growth, or a slow decline. |
-| **Photo** | Attach a picture (**Choose** a file or use the **Camera**). For an AI opinion on a specific disease, use the [Diseases](15-library.md#diseases) photo diagnosis. |
+| **Photo** | Attach a picture (**Choose** a file or use the **Camera**). For an AI opinion on a specific disease, use the [Problems & Diseases](15-library.md#problems--diseases) photo diagnosis. |
 
 Press **Add entry** and it joins the **timeline** at the bottom of the same window. That timeline is what makes a problem that comes back weeks later easy to diagnose.
 

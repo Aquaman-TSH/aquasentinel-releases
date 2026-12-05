@@ -38,15 +38,19 @@ Aquatic Sentinel is **hardware-agnostic**: it works with equipment you already o
 
 | Family | Examples | Control |
 |---|---|---|
-| **Tuya / Smart Life** | Plugs, power strips, lights, thermostats, water-quality monitors (including the PH-W218 8-in-1 meter), leak sensors, sprinkler valves and water timers, and "Other" for devices the app doesn't recognise yet | Cloud and local network |
+| **Tuya / Smart Life** | Plugs, power strips, lights, thermostats and radiator valves, water-quality monitors (including the PH-W218 8-in-1 meter), leak sensors, **door and window sensors**, **cameras**, a **garage door relay**, **door locks (status only)**, sprinkler valves and water timers, and "Other" for devices the app doesn't recognise yet | Cloud and local network; sign in with the Smart Life app or a Tuya developer account |
 | **Kasa / TP-Link** | Smart plugs and strips, including the newer firmware | Local network (account optional) |
 | **Magic Home / Zengge** | RGB and white LED controllers | Local network |
 | **Govee** | WiFi leak sensors (some models only report to the Govee app) | Cloud |
 | **ESPHome** | DIY ESP32 / ESP8266 sensors and switches with the web server enabled | Local network |
-| **Bluetooth (BLE)** | YINMIK BLE-C600 7-in-1 water-quality meter; single-colour LED controllers | Bluetooth (desktop) |
+| **Bluetooth (BLE)** | YINMIK BLE-C600 7-in-1 water-quality meter; single-colour LED controllers; the **Bluetooth fallback** for Tuya plugs | Bluetooth (Windows desktop) |
 | **Zigbee** | The ZG-109TDS TDS / EC / temperature probe, via a USB coordinator | Built-in radio (desktop) |
 | **Seachem / AquaVitro Sentia** | The Sentia doser | Cloud |
 | **CoralVue Hydros** | Hydros controllers (preview) | Cloud |
+
+A **door lock** card shows whether the lock is locked or unlocked and nothing more: Aquatic Sentinel does not lock or unlock doors. The lock and thermostat profiles have not yet been tried on real hardware ([chapter 22](22-home.md#what-is-still-being-proven)).
+
+The [Linux server](23-linux-server.md) runs on **64-bit Intel/AMD** machines and on a **Raspberry Pi 4 or 5 running a 64-bit system**; the Pi packages have not yet run on a real Pi.
 
 ---
 
@@ -54,7 +58,7 @@ Aquatic Sentinel is **hardware-agnostic**: it works with equipment you already o
 
 | Port | Used for |
 |---|---|
-| **3480** (TCP, on the computer running the app) | The built-in web server — the address you open from a phone or another computer |
+| **3480** (TCP, on the computer running the app) | The built-in web server. It answers **on this computer only** (`http://localhost:3480`); other devices on your network cannot reach it. The one exception is the [Linux server](23-linux-server.md) with LAN access turned on, where every device must sign in. [Remote access](16-remote-access.md) does not open this port to the network. |
 | **6668** (TCP, on your local network) | Tuya devices in local mode |
 | **6666 / 6667** (UDP, local network) | Tuya devices announcing themselves, so the app can find their address |
 | **9999** (TCP/UDP) and **80** (TCP), **20002** (UDP) — local network | Kasa / TP-Link plugs: older firmware answers on 9999; newer firmware (KLAP) on port 80 |
@@ -80,9 +84,14 @@ Aquatic Sentinel is **hardware-agnostic**: it works with equipment you already o
 | **Recipe** | A ready-made [automation](12-automations.md) you install with one click. |
 | **Profile** | The description that tells Aquatic Sentinel what a kind of device can do and how to show it. |
 | **Trend Watch** | The early-warning box that flags slow drifts in your readings. |
+| **Simple View / Advanced View** | Two sizes of the left menu. Simple View leaves 12 pages out while you get started; Advanced View is the whole menu. It is not a lock — see [chapter 1](01-getting-started.md#simple-view-and-advanced-view). |
+| **Home page** | The page of tiles for things that are not a tank: garage door, door sensors, sprinklers, weather, security and some household helpers — [chapter 22](22-home.md). |
+| **Smart Life sign-in** | Connecting Tuya by scanning a QR code with the Smart Life app, instead of creating a Tuya developer account — [chapter 9](09-devices.md#sign-in-with-smart-life). |
+| **Quick help** | The ✨ Helper's list of everyday fish and water problems. It is written text that needs no AI key — [chapter 13](13-ai.md#the-helper). |
+| **Linux server** | The app as a background service on a Linux machine that stays on, used from a web browser — [chapter 23](23-linux-server.md). |
 | **Pairing** | Approving a phone for [remote access](16-remote-access.md) by scanning a QR code. |
 | **Prerelease / beta** | Every build so far is a beta: complete enough to use, still changing. All Pro features are unlocked free while it lasts. |
 
 ---
 
-← [20. Troubleshooting](20-troubleshooting.md) · [Manual home](README.md)
+← [20. Troubleshooting](20-troubleshooting.md) · [Manual home](README.md) · **Next:** [22. Home](22-home.md) →

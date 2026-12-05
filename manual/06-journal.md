@@ -29,6 +29,12 @@ Each entry has an icon and a time; click it to expand the details. Events carry 
 
 Entries from power strips are recorded **per outlet**, and the app notes both **device offline** and **back online** in the timeline.
 
+A few events you may now see, from the newer device types:
+
+- **Door and window sensors** — a **door opened** entry when the sensor reports open and a green **door closed** entry when it closes, which says how long it was open. An **open too long** alert is an entry of its own. A sensor is checked about every 5 minutes, so an opening shorter than that can be missed, and it does not log a snapshot every few minutes. See [Devices → Door and window sensors](09-devices.md#door-and-window-sensors).
+- **Bluetooth fallback** — an entry when a plug was switched over Bluetooth because Wi-Fi and the cloud could not reach it, and another if the Bluetooth attempt failed. Both are listed as **Alerts**. See [Devices → Bluetooth fallback](09-devices.md#bluetooth-fallback-when-the-router-dies).
+- **Sensor calibrated** — when you mark a probe calibrated or change its offsets, which is also what draws the **Sensor Calibrated** line on the [Parameters charts](04-parameters.md#reading-the-charts).
+
 ---
 
 ## Filtering

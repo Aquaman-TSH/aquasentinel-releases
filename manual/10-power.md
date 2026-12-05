@@ -22,7 +22,7 @@ Buttons beside them:
 
 | Button | What it does |
 |---|---|
-| **Collect every 60s** | Switches the automatic once-a-minute collection on or off. |
+| **Collect every 5 min** | Switches the automatic collection on or off. It takes a reading every **5 minutes** (it was every minute before 3.83). |
 | **Collect now** | Takes a reading this moment. |
 | **Estimated power** | Opens the estimates for devices that can't measure themselves. |
 | **Export CSV** | Saves the history to a spreadsheet file. |
@@ -44,7 +44,7 @@ Set your rates **on this page** (not in Settings). Enter your **normal** cost pe
 
 ## Devices with power monitoring
 
-Many smart plugs report watts, volts and amps. Those appear automatically as cards showing the live reading, a rolling graph of the last 60 samples, and the estimated cost for the month. Each card has:
+Many smart plugs report watts, volts and amps. Those appear automatically as cards showing the live reading, a rolling graph of the **last 12 hours** of readings (one every 5 minutes) that is drawn as soon as you open the page, and the estimated cost for the month. Each card has:
 
 - **Details** — a closer look at the device,
 - **Edit**, and
@@ -67,7 +67,7 @@ If you change your mind, **Remove estimate** (it asks first) takes it back out.
 
 ## Keeping the history tidy
 
-Power readings are collected every minute and can add up. **Clear power history** shows how many readings it will remove, keeps your devices, settings and estimates, and shrinks the database file straight away. The per-device **Clear readings** button does the same for one device.
+Power readings are collected every 5 minutes and can add up. **Clear power history** shows how many readings it will remove, keeps your devices, settings and estimates, and shrinks the database file straight away. The per-device **Clear readings** button does the same for one device.
 
 ---
 

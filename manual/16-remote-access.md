@@ -2,22 +2,24 @@
 
 Aquatic Sentinel is more than a window on one computer. The computer (or Android phone) that runs it also serves the app to **any web browser** — so you can check on your tanks from the sofa, or from the other side of the world.
 
-**In this chapter:** [On your home network](#on-your-home-network) · [From anywhere (remote access)](#from-anywhere-remote-access) · [Permanent or temporary?](#permanent-or-temporary) · [Pairing: choosing who can connect](#pairing-choosing-who-can-connect) · [Using it on a phone](#using-it-on-a-phone) · [The tank camera over remote access](#the-tank-camera-over-remote-access) · [What works remotely](#what-works-remotely)
+**In this chapter:** [On this computer](#on-this-computer) · [From anywhere (remote access)](#from-anywhere-remote-access) · [Permanent or temporary?](#permanent-or-temporary) · [Pairing: choosing who can connect](#pairing-choosing-who-can-connect) · [Using it on a phone](#using-it-on-a-phone) · [The tank camera over remote access](#the-tank-camera-over-remote-access) · [Tuya cameras over remote access](#tuya-cameras-over-remote-access) · [What works remotely](#what-works-remotely)
 
 ---
 
-## On your home network
+## On this computer
 
-While Aquatic Sentinel is running, it serves the full app on **port 3480** of that computer. From a phone, tablet or another computer on the same Wi-Fi, open a browser and go to:
+While Aquatic Sentinel is running, it serves the app on **port 3480 of that computer — and only that computer can open it.** In any browser *on the same computer* go to:
 
 ```
-http://<the-computer's-address>:3480
+http://localhost:3480
 ```
 
-For example `http://192.168.1.20:3480`. You can look up the address in your router's device list. Anything that can run a modern web browser will do — including a Mac or an iPhone.
+A phone, tablet or another computer on your Wi-Fi **cannot** open `http://<the-computer's-address>:3480`: the built-in web server listens on this computer only, so nothing else on your network can reach it, and there is no firewall setting to change. (Older versions of this manual said otherwise; that stopped being the case when the server was locked to this computer.)
 
-> [!TIP]
-> If the page won't load, the computer's firewall is the usual cause. Allow Aquatic Sentinel on your *private* network (Windows Firewall; *ufw* or *firewalld* on Linux).
+To use the app from another device — on the sofa as much as across the world — use **remote access** (next section). It works from the same Wi-Fi too.
+
+> [!NOTE]
+> **The one exception is the Linux server.** The Linux server preview ([chapter 23](23-linux-server.md)) has a switch, `sudo aquasentinel lan on`, that lets other devices on your home network connect — and **every one of them must sign in** with a one-time code first. It is off until you turn it on, and the connection is plain HTTP. An **Android phone** serves its own copy to itself the same way the desktop does: open `http://localhost:3480` *on the phone* ([chapter 17](17-android.md)).
 
 ---
 
@@ -100,11 +102,25 @@ While you are using the remote copy, the page header shows a **🌐 REMOTE** bad
 
 ## The tank camera over remote access
 
-Remote viewers can watch a phone's shared camera ([Dashboard → Live Camera](02-dashboard.md#live-camera)). To also let a remote viewer **start, stop and adjust** that camera (frame rate, front/rear), switch on **Settings → System → Camera → Let remote viewers start and control the tank camera**.
+Remote viewers can watch a phone's shared camera ([Dashboard → My Cameras](02-dashboard.md#my-cameras)). To also let a remote viewer **start, stop and adjust** that camera (frame rate, front/rear), switch on **Settings → System → Camera → Let remote viewers start and control the tank camera**.
 
 ![The Camera setting](images/settings-system-camera.png)
 
 This is **off by default**, because anyone who has your remote link could then switch the camera on. The device with the camera must have Aquatic Sentinel open on its screen (any page) and must have been used as the tank camera before.
+
+---
+
+## Tuya cameras over remote access
+
+A phone or browser that opens your remote link can press **▶ Live view** on your **Tuya cameras** ([Devices → Tuya cameras](09-devices.md#tuya-cameras)) — but only if you allow it. Turn on **Settings → System → Camera → Let remote viewers watch Tuya cameras (Live view)**.
+
+- **It is off by default**, and it needs the [Smart Life sign-in](09-devices.md#sign-in-with-smart-life) on the computer that runs Aquatic Sentinel.
+- Pressing Live view from the phone **wakes the camera**, exactly as pressing it on the computer does.
+- **Anyone who can open your remote link can watch while this is on.** If you share the link, turn on **Who Can Connect** pairing first (above), and turn this switch off when you don't need it.
+- If you have also done the **camera video sign-in** (the *Sign in for smooth video* link on a camera tile, or in **Settings → Devices**), the phone can play the smoother WebRTC picture. The computer then gives the phone Tuya's short-lived relay credentials for that one camera session, and the picture goes from the camera to the phone directly or through Tuya's relay, not through your remote link. Without the video sign-in, or on a camera that can't do it, the phone gets the ordinary cloud picture. Turning the switch off ends a session within a few seconds.
+
+> [!NOTE]
+> Live view on a phone over remote access is **new in this version** and has been tested with a simulated camera, not yet widely with real phones, cameras and tunnels. If it behaves oddly on yours, please tell us with **File a Bug** ([chapter 20](20-troubleshooting.md#reporting-a-bug)).
 
 ---
 
@@ -116,6 +132,8 @@ A few things need you at the computer itself, or on its network:
 
 - **Finding new devices on your network** (the network scan, Diagnose and the Kasa and Magic Home searches). From a browser on the *same computer* they work; over the remote address they are blocked on purpose, so a remote link can't be used to probe your home network.
 - **Pairing and removing remote devices** (the *Who Can Connect* settings).
+- **Signing in to Smart Life** and the **camera video sign-in**, which are done on the computer itself, and **Settings → System → Debug Logging**, whose log is shown only on the computer itself because it names your devices.
+- **The Financial and Family Health tiles** on [Home](22-home.md#kept-private) — they read *This computer only* to a remote viewer.
 - **Changing the backup folder**, and anything that needs a native file or folder dialog.
 - **Bluetooth devices** are read by the computer that has the Bluetooth radio.
 - **Configuring a Sentia doser** is done on the computer or the phone that hosts the app; remotely you get the read-only card and dose history.

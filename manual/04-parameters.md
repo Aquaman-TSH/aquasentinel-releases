@@ -65,6 +65,7 @@ Other things the form offers:
 - **Zoom** by dragging the handles on the strip under the chart — it works with a finger too. **⤢ Reset zoom** appears beside the title to go back.
 - **Trend** switches on a trend line with a short forward projection (the tooltip calls it a *30-day* projection; on shorter views like Day or Week it looks ahead by a shorter span). It only draws the forward projection when the data show a clear direction, so a noisy chart doesn't produce a misleading arrow.
 - **Compare** overlays the same parameter from several tanks on one chart.
+- **Sensor Calibrated** marks a calibration. When you calibrate a probe — press **✓ Mark Calibrated Today** on its device panel, or change one of its calibration offsets — a **dashed amber line** is drawn on the chart at that moment, so a step in the readings can be told from a real change in the tank. It appears only on the parameters a probe measures (pH, temperature, humidity, ORP, EC, TDS and salinity), and only inside the part of the history you are looking at.
 
 ---
 

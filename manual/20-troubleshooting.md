@@ -2,7 +2,7 @@
 
 Most problems have a short fix. This chapter is organised by what you're seeing; if yours isn't here, the last section shows how to report it in under a minute.
 
-**In this chapter:** [Starting the app](#starting-the-app) · [Devices](#devices) · [Schedules and automations](#schedules-and-automations) · [Readings](#readings) · [AI](#ai) · [Phone and remote access](#phone-and-remote-access) · [Your data](#your-data) · [Reporting a bug](#reporting-a-bug) · [Questions people ask](#questions-people-ask)
+**In this chapter:** [Starting the app](#starting-the-app) · [Finding a page](#finding-a-page) · [Devices](#devices) · [Schedules and automations](#schedules-and-automations) · [Readings](#readings) · [AI](#ai) · [Phone and remote access](#phone-and-remote-access) · [Your data](#your-data) · [Known issues](#known-issues-in-this-version) · [Reporting a bug](#reporting-a-bug) · [Questions people ask](#questions-people-ask)
 
 ---
 
@@ -23,6 +23,28 @@ Quit it completely — including from the system tray — and start it again.
 **The "update available" window.**
 The prompt no longer freezes anything behind it, so you can leave it and decide when to restart.
 
+**On Linux, the window stays dark blue and blank at start.**
+This used to happen occasionally on one PC. The app now retries the load, restarts itself once if it still fails, and then explains what happened. If you still see it, close and reopen the app, and tell us ([Reporting a bug](#reporting-a-bug)). Note that a blank window does not mean the app is not monitoring — but close it and reopen it so you can be sure.
+
+**On Linux, the app did not come back after "Restart Now".**
+The first update *into* version 3.84 from an older AppImage may not restart by itself; just start it again. From then on **Restart Now** restarts the app by itself.
+
+---
+
+## Finding a page
+
+**A page from this manual isn't in my left menu — Devices, Automations, Journal, Power, Scenes, Schedules, Health, the AI Assistant and so on.**
+You are in **Simple View**, which leaves 12 pages out of the menu. Choose **Show Advanced View** under the menu, or **Settings → Appearance → Menu view**. Nothing was removed ([chapter 1](01-getting-started.md#simple-view-and-advanced-view)).
+
+**Ctrl+5 opened a page that isn't in my menu.**
+The number keys count from the *full* menu, not the menu you see, so in Simple View Ctrl+4 to Ctrl+8 still open Health, Journal, PAR Mapping, Devices and Power.
+
+**Where did my garage door, door sensor or sprinklers go from the Devices page?**
+To the [Home page](22-home.md), which appears once you have a device that belongs there. **Settings → Appearance → Home Page → Hide it** puts everything back on Devices at once.
+
+**There is no Home page.**
+It shows automatically only once you own a garage relay, a door or window sensor, a sprinkler timer or a radiator valve. Choose **Always show** under **Settings → Appearance → Home Page** to see it anyway.
+
 ---
 
 ## Devices
@@ -38,8 +60,11 @@ Work down this list:
 **A banner says "Network issue detected — N devices went offline simultaneously".**
 When two or more devices drop at once, it's almost never the devices — check your router, your switch and your internet. The banner clears by itself when they come back.
 
-**Discover Devices returns nothing.**
-Make sure your Smart Life account is linked to your Cloud Project at *iot.tuya.com → your project → Devices → Link Tuya App Account*, and that the **UID** you entered is the one from the developer platform, not your app username. See [Devices → Connecting Tuya](09-devices.md#connecting-tuya).
+**My Tuya devices that only work through the cloud (leak sensors, door sensors, sprinkler timers, relays) are offline or empty.**
+Sign in with Smart Life under **Settings → Devices → Tuya / Smart Life Device Control**: it brings them back with live state and doesn't depend on a Tuya developer project that may have expired ([Devices → Sign in with Smart Life](09-devices.md#sign-in-with-smart-life)). If the panel shows an error, press **Sign out**, then sign in again with a fresh User Code and QR code.
+
+**Discover Devices returns nothing (developer account).**
+If you use the developer-account route, make sure your Smart Life account is linked to your Cloud Project at *iot.tuya.com → your project → Devices → Link Tuya App Account*, and that the **UID** you entered is the one from the developer platform, not your app username. See [Devices → The developer account](09-devices.md#the-developer-account-advanced). With the Smart Life sign-in you don't need any of that: **+ Add Device → Add Tuya** lists the devices of your account.
 
 **A device "connects but doesn't work".**
 That is almost always the wrong protocol version. In the device form, press **🔍 Diagnose** under *Advanced*: it tries every version against the device and picks the one that returns the most real data.
@@ -49,6 +74,12 @@ In the Kasa app, turn on **Me → Settings → Third-Party Compatibility**. It d
 
 **I can't find the device on my network.**
 Use **📡 Smart Network Scan** (it sweeps your network for Tuya devices; ones you've already added are greyed out) and **🔍 Identify**, which flashes the device so you know which one it is. These work from a browser on the same computer, but are blocked over remote access on purpose.
+
+**A camera's Live view is choppy, slow to start or says it cannot play.**
+A sleeping camera takes several seconds to wake, and the first picture after a quiet spell can take longer than the next. For the smooth picture, press **✨ Sign in for smooth video** on the camera's tile and scan one more Smart Life QR code; without it the picture comes through Tuya's cloud, which is less smooth. The **ⓘ** button says which picture you are watching and how it is doing, and **⇄** switches between them. **Playback of a camera's own SD card is not available** yet ([Devices → Tuya cameras](09-devices.md#tuya-cameras)).
+
+**The Bluetooth fallback didn't switch my plug on.**
+It is **Windows-only**, covers on/off only, and a plug takes **one Bluetooth link at a time** — so it fails if the phone or tablet running your Tuya / Smart Life app has Bluetooth turned on. Turn Bluetooth off there, keep the computer within range of the plug, and try the panel's **ON** and **OFF** test buttons ([Devices → Bluetooth fallback](09-devices.md#bluetooth-fallback-when-the-router-dies)).
 
 **Hydros.**
 CoralVue Hydros support is still a **preview**, validated against a simulator but not yet on real hardware — treat it as experimental and tell us what you see.
@@ -100,8 +131,11 @@ Searching the web is only free with Gemini on an older Google account; see the n
 
 ## Phone and remote access
 
-**My phone can't reach the app on my home Wi-Fi.**
-Check the address (`http://<computer's address>:3480`) and that the computer's firewall allows the app on your private network.
+**My phone can't open the app by its address on my home Wi-Fi.**
+That is expected: the built-in web server answers **only on the computer that runs it** (`http://localhost:3480`), so another device on your Wi-Fi can't open `http://<address>:3480`, and no firewall setting changes that. Use [remote access](16-remote-access.md) to reach it from your phone, at home or away. The one exception is the Linux server with LAN access turned on ([chapter 23](23-linux-server.md)).
+
+**Watching a Tuya camera from my phone doesn't work.**
+It is off until you turn on **Settings → System → Camera → Let remote viewers watch Tuya cameras (Live view)**, and it needs the Smart Life sign-in on the computer ([chapter 16](16-remote-access.md#tuya-cameras-over-remote-access)).
 
 **The remote link shows an Aquatic Sentinel page instead of the app.**
 That's the "your computer is off" page — your computer is asleep, off, or the app is closed. Wake it, and the phone loads the app by itself.
@@ -124,6 +158,24 @@ Browsers only allow the camera on a secure connection: use `http://localhost:348
 
 ---
 
+## Known issues in this version
+
+Things we know about and are working on, so you don't have to wonder whether it is you:
+
+- **New and still being proven on real devices:** the [Home page](22-home.md#what-is-still-being-proven) with a real garage relay, door sensor and sprinkler, the Rows layout, the Weather tile with a real key and the Family Health reminders; and the **lock** and **Thermostat** cards, which have never been tried on a real lock or radiator valve.
+- **Weather** needs your own OpenWeatherMap key, and its alerts cover **US places only**.
+- **Stock prices** on the Financial tile come from an unofficial public source and can be delayed or stop working; **coupon codes** are never checked.
+- **Smart Life sign-in:** one account at a time; how long a sign-in lasts before it asks again is still being measured. On an Android phone it is saved **without encryption**, and has been tried on one phone.
+- **Camera Live view:** the cloud picture is less smooth than the Smart Life app's; the smooth picture on a phone has been tried on few cameras; Playback of a camera's SD card is not available.
+- **Bluetooth fallback:** Windows only, on/off only, and it fails while another device's Bluetooth is linked to the plug.
+- **Linux server preview:** the Raspberry Pi packages have never run on a real Raspberry Pi, SD-card wear is not measured, LAN sign-in has not been tried from a second real device, and the server's own Remote Access link has not been seen working end to end ([chapter 23](23-linux-server.md)).
+- **Sentia doser:** the weekday schedule may land a day off. **Hydros** support is still a preview.
+- **The Windows and Linux installers aren't code-signed**, so Windows SmartScreen may warn you.
+
+The in-app **Help & About** page keeps the current list.
+
+---
+
 ## Reporting a bug
 
 This is a beta, and your reports are how it gets better. Reporting one takes a minute and **sends nothing by itself**.
@@ -140,7 +192,7 @@ This is a beta, and your reports are how it gets better. Reporting one takes a m
 More ways to get help:
 
 - **The Beta Discord** — [discord.gg/AhDD86t4m2](https://discord.gg/AhDD86t4m2), also linked in the left menu. It's the place for questions, feature requests and showing off your tank.
-- **Debug logging** — **Settings → System → Debug Logging → Write debug log to file** saves diagnostic output (with secrets masked) that you can send us.
+- **Debug logging** — **Settings → System → Debug Logging → Write debug log to file** saves diagnostic output (with secrets masked) that you can send us. On the [Linux server](23-linux-server.md#if-something-is-wrong) open it from the server's own browser tab and use **Download Log**.
 - **Remote support (Windows)** — **Settings → System → Remote Support → Launch Quick Assist** lets someone from support see your screen; a code appears for you to share.
 
 ---

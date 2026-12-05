@@ -4,7 +4,10 @@ Aquatic Sentinel is **hardware-agnostic**: it works with smart plugs, lights, se
 
 ![The Devices page](images/devices.png)
 
-**In this chapter:** [The Devices page](#the-devices-page) · [Adding a device](#adding-a-device) · [Connecting Tuya](#connecting-tuya) · [Local or cloud?](#local-or-cloud) · [Plugs and power strips](#plugs-and-power-strips) · [Lights](#lights) · [Sensors and probes](#sensors-and-probes) · [Leak sensors](#leak-sensors) · [Other device families](#other-device-families) · [Dosers, valves and controllers](#dosers-valves-and-controllers)
+**In this chapter:** [The Devices page](#the-devices-page) · [Adding a device](#adding-a-device) · [Connecting Tuya](#connecting-tuya) · [Local or cloud?](#local-or-cloud) · [Plugs and power strips](#plugs-and-power-strips) · [Lights](#lights) · [Sensors and probes](#sensors-and-probes) · [Leak sensors](#leak-sensors) · [Door and window sensors](#door-and-window-sensors) · [Tuya cameras](#tuya-cameras) · [Other device families](#other-device-families) · [Dosers, valves and controllers](#dosers-valves-and-controllers)
+
+> [!NOTE]
+> **Devices that are not for a tank live on the Home page.** A garage door relay, door and window sensors, sprinkler timers and radiator valves move to [Home](22-home.md) while Home is showing, so this page stays about your aquariums. A note under the title says how many have moved, and **Settings → Appearance → Home Page → Hide it** puts them all back.
 
 ---
 
@@ -17,7 +20,7 @@ Along the top:
 | Control | What it does |
 |---|---|
 | **Sort** and **filter** menus | Order cards (by tank, for example) or show only one kind of device. |
-| **Cards** | Switches between full cards and a compact list. |
+| **Cards / Rows / Compact** | One button that steps through three layouts: full **Cards**, one-line **Rows** (a picture, the name, live readings and a status dot — click a row to open the full card) and **Compact** tiles. Your choice is remembered. |
 | **⚡ Modular Render** | Switches between the current card design (*Modular*) and the older one (*Legacy*). Leave it on Modular; the older layout is kept only for comparison. |
 | **🔔 Alerts Monitored** | Shows that device alarms are active, and lets you snooze them for a while. |
 | **+ Add Device** | The menu of device types (next section). |
@@ -64,19 +67,37 @@ Press **+ Add Device** and choose the family:
 
 ## Connecting Tuya
 
-Most smart plugs and lights are Tuya-based (sold under the Smart Life and many other brand names). They need a free Tuya developer account so Aquatic Sentinel can read your device list.
+Most smart plugs and lights are Tuya-based (sold under the Smart Life and many other brand names). You connect them by **signing in with the same Smart Life (or Tuya Smart) account you already use on your phone** — no developer account, no keys to copy, and nothing that quietly expires.
 
-1. Open **Settings → Devices → Tuya / Smart Life Device Control** and press **Launch Setup Wizard** — it opens the Tuya console and walks you through creating a project and pasting the credentials. Or do it by hand:
-   - Create a free account at **iot.tuya.com** and a **Cloud Project**; pick the *data center* nearest you.
-   - Copy the project's **Access ID (Client ID)** and **Access Key (Client Secret)**.
-   - In the project, open **Devices → Link Tuya App Account** and link your Smart Life account. Your **UID** appears there — it is *not* your Smart Life username.
-2. Enter the Access ID, Access Key, UID and **Data Center Region**, then press **Test Connection**.
-3. Choose a **Control mode** (below) and press **Save**.
-4. On the Devices page, **+ Add Device → Add Tuya**, pick a device from your account, and press **Fetch Details**. In local mode the app then **searches your network for the device automatically** and fills in its address; press **✕** on the purple banner if the search takes long and enter the address yourself.
+### Sign in with Smart Life
 
-![Tuya settings](images/settings-devices-tuya.png)
+1. In the Smart Life app on your phone, open **Me → ⚙ → Account and Security → User Code** and note the code.
+2. In Aquatic Sentinel, open **Settings → Devices → Tuya / Smart Life Device Control**. Under **Tuya Sign in with Smart Life App (Recommended)**, type the **User Code** and press **Show QR code**.
+3. In the Smart Life app, tap the scan icon, scan the code on your screen and confirm on the phone.
+4. The panel turns green and says **Signed in**.
 
-If nothing turns up, the usual cause is that the Smart Life account isn't linked to the Cloud Project, or the UID is the wrong one. The [troubleshooting chapter](20-troubleshooting.md#devices) lists the fixes.
+![Settings → Devices → Tuya / Smart Life Device Control](images/settings-tuya-smart-life-signin.png)
+
+What signing in gives you:
+
+- **Cloud-only devices work.** Leak sensors, door sensors, sprinkler timers and relays that only talk to Tuya's cloud come back with live state.
+- **Instant alerts.** Updates arrive by push, so a leak sensor getting wet raises the alarm within seconds instead of waiting for the next check.
+- **Adding devices and their Local Keys is easy.** On the Devices page choose **+ Add Device → Add Tuya**, pick a device from your account and press **Fetch Details**: the form fills in its name, type, Local Key and datapoints, and in local mode the app **searches your network** for its address. Press **✕** on the purple banner if the search takes long and enter the address yourself.
+- **It is stored encrypted** on a computer that has a secure store (Windows does). Where there is none, the panel says so plainly.
+
+> [!NOTE]
+> **"Home Assistant" in the Tuya app.** The Tuya app may ask you to confirm a sign-in for *"Home Assistant"*. That is simply the name Tuya's app shows for the device-sharing sign-in Aquatic Sentinel connects through. It is this app signing in, so go ahead and confirm.
+
+> [!NOTE]
+> **Only one Smart Life account at a time** is supported. If Aquatic Sentinel ever asks you to sign in again, repeat the steps above. How long a sign-in lasts before it asks again is still being measured.
+
+**On an Android phone that is the server,** sign in from the phone's own Aquatic Sentinel page (the same Settings section). A phone can't scan its own screen, so press **Save QR picture**, then in the Smart Life app tap the scan icon, choose the photo/gallery button and pick the saved picture. Signing in works only on the computer or phone that runs Aquatic Sentinel, not over remote access. See [Android](17-android.md#whats-different-on-android).
+
+### The developer account (advanced)
+
+You can still use your own Tuya developer project instead — **Tuya Developer Account (Advanced)**, in the same Settings section. It needs a free account at **iot.tuya.com**, a Cloud Project, its **Access ID** and **Access Key**, and your Smart Life account linked to it (its **UID** is *not* your Smart Life username). Press **Launch Setup Wizard** to be walked through it, then **Test Connection**. It is only worth it if you prefer to run your own project; it can also supply a device's MAC address when you add one. When both are set up, the Smart Life sign-in is tried first. A developer project's free trial can expire, and when it does the cloud-only devices stop updating — which is the main reason the Smart Life sign-in is the recommended route.
+
+Then choose a **Control mode** ([below](#local-or-cloud)). If nothing turns up, the [troubleshooting chapter](20-troubleshooting.md#devices) lists the fixes.
 
 **Three buttons in the device form save a lot of time:**
 
@@ -95,8 +116,8 @@ Aquatic Sentinel can talk to a device two ways:
 | How | Directly to the device on your network | Through the manufacturer's service |
 | Speed | Fast | Slower |
 | Internet down? | Keeps working | Stops |
-| Setup | Each device needs its **IP address** and **Local Key** (the app can fetch the key from Tuya) | Simplest — just the credentials |
-| Uses your Tuya quota? | No | Yes |
+| Setup | Each device needs its **IP address** and **Local Key** (the Smart Life sign-in fetches the key for you, and the app searches your network for the address) | Simplest — just sign in |
+| Counts against a Tuya developer account's allowance? | No | Only if you use the developer-account route |
 
 A fresh install starts on **Local LAN (recommended)**; an upgrade keeps whatever you had. Switch with the button on the Devices page banner or in **Settings → Devices**.
 
@@ -129,6 +150,22 @@ Open **⚡** for more:
 
 > [!NOTE]
 > A few extras in the panel — **Daily Schedule, Random Mode, Inching** — are timers that run **inside the open panel**, so they stop when you close it, and each is marked with an amber note saying so. For anything that must keep running, use the [Schedules](11-scenes-schedules-timers.md#schedules) page: schedules are saved and keep firing in the background with the window closed.
+
+### A plug's countdown timer
+
+A plug's **Countdown Timer** (set in its detail panel) shows on the card as a live **"Turns OFF in"** (or **"Turns ON in"**) pill, so you can see it counting down without opening anything.
+
+### Bluetooth fallback: when the router dies
+
+When your router or the internet goes down, a Tuya plug that is "cut off" can still be reached over **Bluetooth**. That matters most for a plug that powers the router itself.
+
+- Open the plug's **detail panel** and tick **📶 Bluetooth Fallback**.
+- If neither your network nor the cloud can reach the plug for about **two minutes**, Aquatic Sentinel switches it **ON** over Bluetooth. An **ON or OFF** you press — or a schedule, automation or scene sends — while the plug is cut off is retried over Bluetooth too.
+- A **Bluetooth badge** appears on the card for a few minutes after a command went that way, and the [Journal](06-journal.md) records each fallback and each failure.
+- Use the **Test Bluetooth: turn ON** and **turn OFF** buttons in the panel to check that your plug accepts it.
+
+> [!IMPORTANT]
+> **Tips and limits.** It is **Windows only** for now, and covers **on and off** (not brightness or colour). Keep the computer within about a room of the plug. A smart plug takes **one Bluetooth link at a time**, so the fallback fails if the phone or tablet running your Tuya / Smart Life app has Bluetooth turned on — turn it off there (the panel says so too). It has been proven on a plug in testing, not yet on every make.
 
 ### Power use
 
@@ -184,6 +221,37 @@ Battery leak sensors sleep, so they report through the cloud; the app also liste
 
 ---
 
+## Door and window sensors
+
+![A door sensor card](images/door-sensor-card.png)
+
+A Tuya **Door / Window Sensor** is its own device type: a big **🚪 OPEN** or **✓ CLOSED** card with its battery level.
+
+- **It is watched in the background**, even with no window open. The [Journal](06-journal.md) records each open and each close (the close entry says how long it was open).
+- **Open too long alert.** In the sensor's detail panel, tick **Alert me when this is open too long**, choose after how many minutes, how often to repeat (0 means once only), and optionally **Only alert during certain hours** (for example, overnight). The alert speaks aloud and sends a phone notification, and it keeps working with the window closed.
+- **Reverse open / closed** swaps the meaning if your sensor reads the other way round.
+
+A door sensor reports through the cloud, so a change can take a few minutes to show unless you are signed in with Smart Life, which delivers it by push. Door sensors are one of the devices that move to the [Home page](22-home.md).
+
+---
+
+## Tuya cameras
+
+![A Tuya camera card](images/camera-card.png)
+
+A Tuya camera now looks like a camera. Its card carries **Motion**, **Floodlight**, **Recording**, **Live view**, **Playback** and every other setting the camera lets you change. The siren takes **two taps**, so it can't sound by accident, and if a camera doesn't confirm a setting you tapped, the app says so.
+
+- **Live view** plays the camera's picture in the card, the detail panel and the Dashboard ([My Cameras](02-dashboard.md#my-cameras)), with full screen and zoom. **Record** saves a clip of what you are watching, and **Playback** lists the clips you recorded, by day, to play, save or delete. (Playback of a camera's own SD card is not available.)
+- **Smooth video.** Press **✨ Sign in for smooth video** on a camera tile (or use **Sign in for camera live video** in Settings → Devices) and scan one more Smart Life QR code, and Live view plays as WebRTC video, the kind of picture the Smart Life app shows. Without that sign-in, or on a camera that can't do it, the picture comes through Tuya's cloud and is less smooth; the **⇄** switch lets you choose, and the **ⓘ** readout says which one you are watching and how it is doing.
+- **You choose how long it plays.** In a camera's advanced properties, **Stop Live view after** is 5, 15 or 30 minutes, 1 or 2 hours, or Unlimited, saved for each camera.
+- **Picture-in-Picture keeps playing** when you leave the page.
+- **Watch from your phone** over remote access: turn on **Settings → System → Camera → Let remote viewers watch Tuya cameras** ([chapter 16](16-remote-access.md#tuya-cameras-over-remote-access)).
+
+> [!NOTE]
+> A camera that is asleep takes a few seconds to wake, and the first picture after a quiet spell can take longer. The smooth picture needs a camera that supports it, and on a phone it has been tried on few cameras. Tell us how it behaves on yours.
+
+---
+
 ## Other device families
 
 ### Kasa / TP-Link
@@ -193,7 +261,7 @@ Older plugs answer again, newer ones can use your Kasa account, and plugs on fir
 LED controllers over Wi-Fi. Add one with its IP address; the card gives you on/off, colour and brightness.
 
 ### Bluetooth
-Bluetooth devices — the BLE-C600 and single-colour LED controllers — are reached by the computer that runs Aquatic Sentinel, so **it needs a Bluetooth radio** (and the desktop app); from a phone over remote access you can still take a reading. **Add Bluetooth → 👁 Find Device** scans, and you pick yours from the list; the app recognises the device type from its Bluetooth fingerprint. An unknown Bluetooth device can be configured by hand.
+Bluetooth devices — the BLE-C600 and single-colour LED controllers — are reached by the computer that runs Aquatic Sentinel, so **it needs a Bluetooth radio** (and the desktop app); from a phone over remote access you can still take a reading. **Add Bluetooth → 👁 Find Device** scans, and you pick yours from the list; the app recognises the device type from its Bluetooth fingerprint. An unknown Bluetooth device can be configured by hand. Bluetooth is also the basis of the plug [fallback](#bluetooth-fallback-when-the-router-dies) above, which is Windows only.
 
 ### ESPHome
 DIY sensors on ESP32 or ESP8266 boards running ESPHome with the `web_server` component. Enter its address, press **Test Connection** to discover its sensors and switches, and choose which to show.

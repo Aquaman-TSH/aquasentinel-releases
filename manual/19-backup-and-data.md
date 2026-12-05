@@ -10,7 +10,7 @@ Your tanks, tests, photos and settings are valuable — years of history, for so
 
 Everything is stored in **one database file**, `aquaticsentinel.db`, in the app's data folder — on Windows, `%APPDATA%\aquaticsentinel\`. There is no account and no cloud copy unless you make one.
 
-**Settings → System → Database and Backup** shows where the database is and where backups go, and has an **Open Folder** button.
+**Settings → System → Database and Backup** shows the database's **real file name** and where it is, and where backups go, and has an **Open Folder** button. Trust what it shows over this chapter: the folder differs by system. On a phone the data is in the app's private storage ([chapter 17](17-android.md#protecting-your-data)); on the [Linux server](23-linux-server.md) it is `/var/lib/aquasentinel`, readable only by the service's own user, and removing the package never deletes it.
 
 ![Database and Backup](images/settings-system-backup.png)
 

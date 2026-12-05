@@ -67,7 +67,7 @@ Times like *"an hour and a half"*, *"half an hour"* and *"1 hour and 15 minutes"
 | Say | What happens |
 |---|---|
 | *"What time is it?"* | The time (and date). |
-| *"What's the weather?"* / *"What's the forecast?"* | Needs the weather set up in **Settings → Devices → Weather**. |
+| *"What's the weather?"* / *"What's the forecast?"* | Needs the weather set up in **Settings → Devices → Weather** (your own free OpenWeatherMap key and home city) — the same settings the [Home page's Weather tile](22-home.md#weather) uses. |
 | *"Help"* | Describes what voice can do. |
 | *"Silence"* | Emergency silence for the alarms. |
 

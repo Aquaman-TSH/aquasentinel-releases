@@ -4,7 +4,7 @@ The Dashboard is your home page: every tank, every alert and every task due, on 
 
 ![The Dashboard](images/dashboard.png)
 
-**In this chapter:** [The summary boxes](#the-summary-boxes) · [Trend Watch](#trend-watch) · [Due tasks and scenes](#due-tasks-and-one-touch-scenes) · [Tank cards](#tank-cards) · [Staying up to date](#staying-up-to-date) · [Live Camera](#live-camera)
+**In this chapter:** [The summary boxes](#the-summary-boxes) · [Trend Watch](#trend-watch) · [Due tasks and scenes](#due-tasks-and-one-touch-scenes) · [Simple View](#simple-view) · [Tank cards](#tank-cards) · [Staying up to date](#staying-up-to-date) · [My Cameras](#my-cameras)
 
 ---
 
@@ -53,7 +53,20 @@ On the right of the Dashboard:
 - **Due Tasks** lists what is coming up or overdue — *OVERDUE* in red, *DUE* in amber — with the tank for each. Click a task to open the Maintenance page.
 - **One Touch Scenes** has a button for each scene you've made. Press **▶ Feeding Time** and every device in that scene switches at once. Use **Manage** to add, edit or remove scenes — see [Scenes](11-scenes-schedules-timers.md#scenes).
 
-Below the summary boxes there is also a grid of **shortcut tiles** — Encyclopedia, Maintenance (with its overdue badge), Device Control, Schedules, AI Assistant, Diseases, Research and Price Scout — as another way into those pages.
+Below the summary boxes there is also a row of **picture tiles** — Encyclopedia, Maintenance (with its overdue badge), Device Control (with a badge for devices that are offline), Schedules, AI Assistant, Diseases, Research and Tanks — as another way into those pages. You can change the pictures under **Settings → Appearance → Dashboard Theme**.
+
+---
+
+## Simple View
+
+If your menu is in **Simple View** ([chapter 1](01-getting-started.md#simple-view-and-advanced-view)), the Dashboard is simpler too:
+
+- The picture tiles are cut to one row of four — **Encyclopedia, Maintenance, Diseases and Tanks**.
+- The **One Touch Scenes** box is not shown, because Scenes is not in the Simple View menu either.
+
+![The Dashboard in Simple View](images/simple-view-dashboard.png)
+
+Nothing is switched off: the pages that are left out are all still there in **Advanced View**, and your scenes keep working. The small **Need help? Pick me!** bubble beside the ✨ button in the corner is the Helper offering its [Quick help](13-ai.md#the-helper) to new people.
 
 ---
 
@@ -78,20 +91,32 @@ Don't want to wait? Press **Refresh** next to the page title. The label beside i
 
 ---
 
-## Live Camera
+## My Cameras
 
-At the bottom of the Dashboard is a **Live Camera** card. Switch it on to see the camera of the device you are using — handy on a spare phone or tablet propped in front of the tank. It is **off until you turn it on**, and it remembers your choice on that device.
+At the bottom of the Dashboard, under a **◈ My Cameras** divider, are your cameras in two groups.
+
+![The My Cameras section](images/dashboard-my-cameras.png)
+
+### Local Device Cameras
+
+The **💻 Local Device Cameras** card shows the camera of the device you are using — handy on a spare phone or tablet propped in front of the tank. It is **off until you turn it on** with the switch on the right, and it remembers your choice on that device.
 
 - A device with more than one camera shows a **Front / Rear** button on the video; the rear camera is used first.
 - Out of the box the picture stays on your own screen — nothing is recorded or uploaded.
 - Browsers only allow camera access on a secure connection. On the phone itself use `http://localhost:3480`, or use your remote-access `https://` link — not a plain `http://` address with an IP number.
+
+### Network Cameras
+
+The **📷 Network Cameras** group has one tile for each **Tuya or Smart Life camera** you have added to the app ([Devices → Tuya cameras](09-devices.md#tuya-cameras)); the group is simply not there if you have none. Each tile shows **▶ Live view** and **Playback** buttons: press Live view to watch, with the usual **Record**, zoom, ⓘ and full-screen buttons. If the tile offers **Sign in for smooth video**, that is the camera's separate video sign-in (also covered in [Devices → Tuya cameras](09-devices.md#tuya-cameras)); without it Live view still works, just less smoothly.
+
+With **two or more** cameras a small bar appears above the tiles: **Find a camera…**, a filter by **tank** and by **source** (shown when there is a choice) and a **Sort** (Name A–Z, Name Z–A, Tank or Source), with a count such as *2 of 5*. Your choices are remembered.
 
 ### Share a phone's camera with remote viewers
 
 On the phone that has the camera, switch on **Share with remote viewers** under the video. Anyone who opens that phone's Aquatic Sentinel through remote access then sees the picture under **Shared camera**. Choose **Fastest** (about 20 frames a second), **Balanced** or **Data saver**. The phone keeps its screen awake while it shares, so leave it on a charger. A red **Camera live** badge shows in every page while it is running. Turn the share switch off to stop it.
 
 > [!IMPORTANT]
-> Anyone who has your remote-access link can watch a shared camera while sharing is on. Share only when you need to, and keep the link private. Remote viewers can also start, stop and adjust the shared camera from their own phone — that is **off by default** and is switched on under **Settings → System → Camera** (see [Remote access](16-remote-access.md#the-tank-camera-over-remote-access)). Remote viewers only ever see the shared camera, never the camera of the computer they are connected to.
+> Anyone who has your remote-access link can watch a shared camera while sharing is on. Share only when you need to, and keep the link private. Remote viewers can also start, stop and adjust the shared camera from their own phone — that is **off by default** and is switched on under **Settings → System → Camera** (see [Remote access](16-remote-access.md#the-tank-camera-over-remote-access)). Remote viewers only ever see the shared camera, never the camera of the computer they are connected to. Watching a **Network Camera** through Remote Access is a separate switch in the same place and is also off by default.
 
 ---
 

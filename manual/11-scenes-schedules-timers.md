@@ -1,6 +1,6 @@
 # 11. Scenes, schedules and timers
 
-Three simple tools take the repetitive work out of tank keeping — each one is a single page in the **Control** group of the left menu.
+Three simple tools take the repetitive work out of tank keeping — each one is a single page in the **Control** group of the left menu. (In **Simple View** only **Timers** is in that menu; Scenes and Schedules appear when you choose **Show Advanced View** — [chapter 1](01-getting-started.md#simple-view-and-advanced-view).)
 
 | Tool | Use it when you want… |
 |---|---|
@@ -46,7 +46,19 @@ A **schedule** switches a device on or off at a set time — lights at 9 AM and 
 
 ![Schedules](images/schedules.png)
 
-The page lists every schedule with an **Active** switch, its **name**, **device**, **action** (ON or OFF), **when** it runs, and when it **last ran**. The buttons at the end of each row are **Test**, **Edit** and **✕**.
+The page lists every schedule with an **Active** switch, its **name**, **device**, **action** (ON or OFF), **when** it runs, **Next fire**, and when it **last ran**. The buttons at the end of each row are **Test**, **Edit** and **✕**.
+
+**Next fire** tells you when the background scheduler will run the schedule next, for example *Today 6:30 PM · in 2 h 10 min*. **Due now** means it runs within the minute (a time missed while the app was closed is caught up for up to 6 hours). If the device can't be reached — for example it's on a different network from the computer or phone — the row stays on **Due now** and the scheduler tries again every minute, for up to 6 hours. A schedule you've switched off shows **Paused** and is always listed last.
+
+### Sorting and finding schedules
+
+Once you have a few schedules, a bar above the table helps you find the one you want:
+
+- **Order by** — **Device A→Z** or **Z→A**, **Name A→Z** or **Z→A**, or **None (time only)**, which lists whatever fires next anywhere first.
+- **Then by time** — **Soonest first** or **Latest first**. It breaks ties inside the first choice, so **Device A→Z** with **Soonest first** lists each device's schedules with its next firing on top.
+- **Show** — pick **All devices** or just one device. This appears once you have schedules for more than one device, and it applies to this visit only.
+
+Your **Order by** and **Then by time** choices are remembered on the computer or phone you're using.
 
 ### Adding a schedule
 
