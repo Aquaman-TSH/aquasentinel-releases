@@ -17,6 +17,9 @@ If you run Home Assistant, your aquariums can sit right beside the rest of your 
 - **Two words you will meet.** *MQTT* is how the two programs talk. A *broker* is the small program that passes the messages between them. The setup guide helps you with both.
 - **Set it up on the computer or phone that runs Aquatic Sentinel.** The Home Assistant settings can't be opened over a [remote link](16-remote-access.md).
 
+> [!TIP]
+> **No Home Assistant box? You may not need one!** Home Assistant is free, and if you're comfortable with Docker, it can run on a Linux computer you already own. There's no need to buy a Home Assistant Green or a Raspberry Pi. On Windows or a Macintosh, you can run it in a virtual machine instead. Either way, the computer needs to stay on. Home Assistant's [installation guide](https://www.home-assistant.io/installation/) shows how.
+
 ---
 
 ## Setting it up
