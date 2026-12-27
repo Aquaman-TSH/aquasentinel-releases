@@ -36,6 +36,9 @@ Each card carries:
 - **⚡** (or **⚙**, or **🚨** for leak sensors) to open its **detail panel**, **Edit**, a **photo** button, and **✕** to delete,
 - an **Alerts On** tick box: when ticked, you're warned if the device goes offline.
 
+> [!IMPORTANT]
+> **Close the Tuya or Smart Life app on your phone when you aren't using it.** Leaving it open while Aquatic Sentinel is running can cause conflicts and strange behavior. Take care with Google Home, too: it may interfere, or turn devices on or off incorrectly.
+
 > [!TIP]
 > Put a photo on a card — the manufacturer's picture, or one you take — so the card looks like the thing it controls. Give each device a clear name like *Sump Return Pump*; the same name is what voice commands and automations use.
 
@@ -53,13 +56,15 @@ Press **+ Add Device** and choose the family:
 | **Add Magic Home** | Magic Home / Zengge LED controllers. |
 | **Add Kasa / TP-Link** | Kasa smart plugs and strips. |
 | **Add Bluetooth** | The BLE-C600 meter and single-colour BLE lights (desktop only). |
-| **Add ESPHome** | DIY ESP32 / ESP8266 sensors. |
+| **Add ESPHome** | DIY ESP32 / ESP8266 sensors, and the [Aquatic Sentinel Controller](25-controller.md). |
 | **Add HYDROS** | CoralVue Hydros controllers (preview). |
 | **Add Govee** | Govee WiFi leak sensors. |
 | **Dosing Pump ▸** | Opens a short list in place; today it holds **Sentia (AquaVitro / Seachem)**. |
 | **Automatic Top Off** | Greyed out — *coming soon*. |
 | **Add Zigbee ▸** | Hands you over to the Zigbee setup in Settings. |
 | **Add Simulated** | A pretend device for trying things out safely. |
+
+If you leave out something the form needs, such as the IP address of a Kasa or ESPHome device, it takes you to the empty box and says what to enter.
 
 **Simulated devices** behave like real ones for schedules and automations but talk to no hardware — a safe way to build and test a rule before pointing it at your heater.
 
@@ -72,7 +77,7 @@ Most smart plugs and lights are Tuya-based (sold under the Smart Life and many o
 ### Sign in with Smart Life
 
 1. In the Smart Life app on your phone, open **Me → ⚙ → Account and Security → User Code** and note the code.
-2. In Aquatic Sentinel, open **Settings → Devices → Tuya / Smart Life Device Control**. Under **Tuya Sign in with Smart Life App (Recommended)**, type the **User Code** and press **Show QR code**.
+2. In Aquatic Sentinel, open **Settings → Devices → Tuya / Smart Life Device Control**. Under **Tuya Sign in with Smart Life App (Recommended)**, type the **User Code** and press **Show QR code** (the button works once you have typed the code).
 3. In the Smart Life app, tap the scan icon, scan the code on your screen and confirm on the phone.
 4. The panel turns green and says **Signed in**.
 
@@ -192,7 +197,9 @@ These effects are produced by Aquatic Sentinel itself ("software" modes), so the
 
 ## Sensors and probes
 
-Water-quality monitors, pens and probes give you readings you never have to type. Aquatic Sentinel supports Tuya water-quality monitors (including the **PH-W218** 8-in-1 meter), the **BLE-C600** (a 7-in-1 pen: pH, TDS, EC, ORP, temperature, salinity and specific gravity), the **ZG-109TDS** Zigbee probe, ESPHome sensors and Hydros probes. A reading logs to a tank of your choosing — pick it on the card — in the background, even when the Devices page is closed, and appears in [Parameters](04-parameters.md).
+Water-quality monitors, pens and probes give you readings you never have to type. Aquatic Sentinel supports Tuya water-quality monitors (including the **PH-W218** 8-in-1 meter), the **BLE-C600** (a 7-in-1 pen: pH, TDS, EC, ORP, temperature, salinity and specific gravity), the **ZG-109TDS** Zigbee probe and Hydros probes. A reading logs to a tank of your choosing — pick it on the card — in the background, even when the Devices page is closed, and appears in [Parameters](04-parameters.md).
+
+ESPHome sensors and the [Aquatic Sentinel Controller](25-controller.md) show their readings on their own cards. A thermometer that already reports to your MQTT broker can log to a tank through [Home Assistant (MQTT)](24-home-assistant.md#thermometers-already-on-your-broker).
 
 - **Calibrate first.** The first time a probe logs, you're prompted to calibrate so your history doesn't begin with uncalibrated readings. Each sensor can carry a **calibration reminder** (every 14 days by default), a **Mark calibrated today** button, and **Calibrating now**, which pauses fault alerts for 15 minutes while the probe sits in its buffer solution. The BLE-C600 also has per-parameter offsets you can enter.
 - **Impossible readings are held back.** Every reading passes a quality check. A value or a jump that can't be real — a temperature leaping from 78 to 153 °F — is quarantined: the last good value stays, **automations never act on the bad one**, and you're alerted only if the fault persists (about ten minutes). A reading that *could* be a real emergency alerts you immediately.
@@ -264,7 +271,9 @@ LED controllers over Wi-Fi. Add one with its IP address; the card gives you on/o
 Bluetooth devices — the BLE-C600 and single-colour LED controllers — are reached by the computer that runs Aquatic Sentinel, so **it needs a Bluetooth radio** (and the desktop app); from a phone over remote access you can still take a reading. **Add Bluetooth → 👁 Find Device** scans, and you pick yours from the list; the app recognises the device type from its Bluetooth fingerprint. An unknown Bluetooth device can be configured by hand. Bluetooth is also the basis of the plug [fallback](#bluetooth-fallback-when-the-router-dies) above, which is Windows only.
 
 ### ESPHome
-DIY sensors on ESP32 or ESP8266 boards running ESPHome with the `web_server` component. Enter its address, press **Test Connection** to discover its sensors and switches, and choose which to show.
+DIY sensors on ESP32 or ESP8266 boards running ESPHome with the `web_server` component. Enter its address and press **🔌 Test** to check the connection, then **📡 Discover** to find its sensors and switches. Temperatures appear in the unit you chose in Aquatic Sentinel, °F or °C.
+
+**Have our own controller?** The [Aquatic Sentinel Controller](25-controller.md) is added from this form too. Press **Use Aquatic Sentinel Controller preset**, and the form fills itself in.
 
 ### Zigbee
 Plug a supported **USB Zigbee coordinator** into the computer and pair devices from **Settings → Devices → Zigbee Devices**. The coordinator is the radio; Aquatic Sentinel drives it itself, so there is **no vendor hub and no extra program to keep running**. You get a setup panel, a pairing wizard and per-device diagnostics. If the coordinator is unplugged or stops answering you're told, and the app recovers by itself when it returns. Settings such as the reporting interval and the probe's freshwater/seawater mode are written back over the radio and applied the next time the sleeping device wakes. Zigbee is a desktop feature, not available on Android.

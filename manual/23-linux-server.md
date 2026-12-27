@@ -5,7 +5,7 @@ The Linux desktop app needs a screen and a signed-in user. The **Linux server** 
 ![Aquatic Sentinel served by the Linux server, open in a browser tab](images/linux-server-browser-tab.png)
 
 > [!IMPORTANT]
-> **This is a preview, and it is new in 3.84.** It does the core job but not everything the desktop app does, and it has had very little testing on real machines. The **Raspberry Pi packages have only run under emulation on a PC and never on a real Raspberry Pi**, and signing in from a second device on your network has not yet been tried from a real second device. Use it for trying things out, not yet for anything you cannot afford to lose, and keep a backup ([chapter 19](19-backup-and-data.md)).
+> **This is a preview.** It does the core job but not everything the desktop app does, and it has had very little testing on real machines. The **Raspberry Pi packages have only run under emulation on a PC and never on a real Raspberry Pi**, and signing in from a second device on your network has not yet been tried from a real second device. Use it for trying things out, not yet for anything you cannot afford to lose, and keep a backup ([chapter 19](19-backup-and-data.md)).
 
 **In this chapter:** [What you need](#what-you-need) · [Installing](#installing) · [Opening it](#opening-it) · [Using it from another computer](#using-it-from-another-computer-on-your-home-network) · [Every day](#every-day) · [Raspberry Pi and SD cards](#raspberry-pi-going-easy-on-an-sd-card) · [Updating and removing](#updating-and-removing) · [What works and what doesn't](#what-works-and-what-doesnt) · [If something is wrong](#if-something-is-wrong)
 
@@ -124,7 +124,7 @@ To remove it, open the applications menu and choose **Uninstall Aquatic Sentinel
 
 ## What works and what doesn't
 
-**Works:** the web screens; schedules and automations in the background; Tuya and Smart Life devices over the cloud and over your home network (the server must be on the same network as the devices); signing in with Smart Life; push and email alerts; backups and the Journal.
+**Works:** the web screens; schedules and automations in the background; Tuya and Smart Life devices over the cloud and over your home network (the server must be on the same network as the devices); signing in with Smart Life; push and email alerts; backups and the Journal; and [Home Assistant](24-home-assistant.md), set up from the server's own browser tab (you start the broker yourself, because the **Start a broker for me** button works only in the desktop app).
 
 **Doesn't work:**
 
@@ -147,4 +147,4 @@ For scale: on an Intel/AMD test machine with an empty database the server used a
 
 ---
 
-← [22. Home](22-home.md) · [Manual home](README.md)
+← [22. Home](22-home.md) · [Manual home](README.md) · **Next:** [24. Home Assistant](24-home-assistant.md) →

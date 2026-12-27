@@ -5,7 +5,7 @@ Hands wet, or elbow-deep in the sump? Talk to your tank. Aquatic Sentinel unders
 **In this chapter:** [Starting a voice command](#starting-a-voice-command) · [What you can say](#what-you-can-say) · [When it isn't sure](#when-it-isnt-sure) · [Teaching it your words](#teaching-it-your-words) · [Voice macros](#voice-macros) · [Spoken alerts and narration](#spoken-alerts-and-narration)
 
 > [!NOTE]
-> Voice commands are a **desktop** feature (Windows and Linux). They need a microphone, and they are part of the Pro features that are **unlocked free during the beta**. The wake word and voice commands haven't been tried on the Android build yet.
+> Voice commands are a **desktop** feature (Windows, Macintosh and Linux; the microphone on a Macintosh has not been tested yet). They need a microphone, and they are part of the Pro features that are **unlocked free during the beta**. The wake word and voice commands haven't been tried on the Android build yet.
 
 ---
 
@@ -18,7 +18,7 @@ There are two ways:
 
 On a phone or another computer using remote access there is a microphone button in the page header instead (a coloured dot shows whether it is listening).
 
-Aquatic Sentinel turns your speech into text using the best engine available — OpenAI Whisper if you've given it an OpenAI key (**Settings → Voice**), otherwise your computer's built-in speech recognition. On Linux the assistant listens through your AI provider.
+Aquatic Sentinel turns your speech into text using the best engine available — OpenAI Whisper if you've given it an OpenAI key (**Settings → Voice**), otherwise your computer's built-in speech recognition. On Linux and on a Macintosh the assistant listens through your AI provider.
 
 ---
 

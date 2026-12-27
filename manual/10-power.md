@@ -51,7 +51,7 @@ Many smart plugs report watts, volts and amps. Those appear automatically as car
 - **Clear readings** — remove just this device's history.
 
 > [!NOTE]
-> Power monitoring is not universal — many plugs and power strips simply don't have the hardware. If a device's card has no watts, volts or amps, it doesn't report them.
+> Power monitoring is not universal — many plugs and power strips simply don't have the hardware. If a device's card has no watts, volts or amps, it doesn't report them. Some plugs report watts but no energy total while they are controlled over your home network; then no total is shown.
 
 **Overcurrent protection** is set up **per device on the Devices page**, not here. Give a plug or an outlet a watt limit and it is switched off automatically if it goes over — useful for catching failing equipment. See [Devices → Plugs and power strips](09-devices.md#plugs-and-power-strips).
 

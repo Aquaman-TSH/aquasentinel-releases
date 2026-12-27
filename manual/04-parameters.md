@@ -107,12 +107,17 @@ When a reading breaks a rule the alert **blinks on that tank's card** on the Das
 
 Nitrate is the reading most people test least often, and the one that creeps up. If you have an **EC (conductivity)** probe, Aquatic Sentinel can estimate nitrate between your tests from a ratio: *EC ÷ ratio ≈ nitrate*. It is marked clearly as an estimate.
 
-- On a **freshwater** tank, press **Suggest** and the app works a ratio out from your own paired EC and nitrate tests.
+- On a **freshwater** tank, press **Suggest** and the app works a ratio out from your latest tests that have both an EC and a nitrate value (up to eight). It then says **Follows your tests** and keeps up as you add more.
+- To fix the ratio yourself, type a number. It says **Set by hand**, and the app never changes it. Press **Suggest** to go back to following your tests.
+- On the tank page, the estimate needs an EC reading from the last two days. If the newest one is older, you see a dash and how old it is.
 - On a **saltwater** tank salt swamps the signal, so the app will not work a ratio out for you. Type a ratio of your own and the estimate switches on, marked as *yours*.
-- If the ratio you've typed disagrees with your paired tests by a factor of two or more, you're told, and can press **Suggest** to use theirs or keep yours.
+- If the ratio you've typed disagrees with your paired tests by a factor of two or more, you're told, and can press **Suggest** to follow your tests or keep yours.
 
 > [!IMPORTANT]
 > The estimate is a rough cross-check, not a measurement. **Test nitrate directly** before you act on it.
+
+> [!TIP]
+> **Updating from 3.84 or earlier?** Press **Suggest** once for each tank. The estimate had stopped adjusting, and this gets it going again. If an [automation](12-automations.md) uses the nitrate estimate, check that its limit still makes sense.
 
 ---
 
@@ -158,7 +163,11 @@ Ammonia is the one thing you can't afford to find out about late. Most of us onl
 
 ## Readings that log themselves
 
-You don't have to type everything. Water-quality monitors, pens and probes — Tuya water-quality meters, the BLE-C600, a Zigbee probe, ESPHome sensors, a Hydros controller — **log their readings straight into a tank** of your choosing, in the background, even when the Devices page is closed. Pick which tank a device logs to on its card or in its detail panel. See [Devices](09-devices.md#sensors-and-probes).
+You don't have to type everything. Water-quality monitors, pens and probes — Tuya water-quality meters, the BLE-C600, a Zigbee probe, a Hydros controller — **log their readings straight into a tank** of your choosing, in the background, even when the Devices page is closed. Pick which tank a device logs to on its card or in its detail panel. See [Devices](09-devices.md#sensors-and-probes).
+
+If you use Home Assistant, a thermometer that is already on your MQTT broker can log its temperature to a tank too. See [chapter 24](24-home-assistant.md#thermometers-already-on-your-broker).
+
+ESPHome sensors and the [Aquatic Sentinel Controller](25-controller.md) show their readings on their own cards. They don't add them to this page.
 
 ---
 

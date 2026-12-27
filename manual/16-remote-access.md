@@ -32,7 +32,7 @@ Everything you control is still controlled **by your computer at home**: when yo
 ### Turning it on
 
 1. Go to **Settings → System → Remote Access**.
-2. The tool that makes the tunnel, **cloudflared**, must be installed. The page tells you the command for your system — on Windows `winget install cloudflare.cloudflared`, on Linux `sudo apt install cloudflared` (or `sudo snap install cloudflared`) — or you can enter the path to the program.
+2. The tool that makes the tunnel is **cloudflared**, a free program from Cloudflare. If it is not on your computer yet, the page says so when you press Start and offers **Download it for me**: it gets the program from Cloudflare and checks that it is the genuine file. Then press Start again. Downloading it doesn't turn remote access on: it stays off until you start it. (If you would rather install it yourself, open **I would rather install it myself** to see the command for your system, or enter the path to the program.)
 3. Press **Start temporary link**. The address appears on the page, with a copy button. Open it on your phone.
 4. Press **Stop Tunnel** to stop it. Tick **Auto-start tunnel on app launch** to bring it up every time the app starts.
 
@@ -55,7 +55,7 @@ A switch on the page chooses between the two (the choice is remembered, and also
 Press **✨ Set up a permanent address** and the wizard walks you through it:
 
 1. **Domain** — it asks whether you own a domain on Cloudflare, and tells you at the start (not at the end) if you don't.
-2. **cloudflared** — checks it is installed.
+2. **cloudflared** — checks it is installed, and can download it for you if it is not.
 3. **Sign in** — you authorise against your own Cloudflare account.
 4. **Tunnel** — creates the tunnel.
 5. **Address** — chooses the web address (for example `tanks.yourdomain.com`), adds the DNS record and writes the configuration file.

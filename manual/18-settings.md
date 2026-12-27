@@ -36,6 +36,7 @@ The hub shows nine tiles. Click one to open its page; **← Back to Settings Mai
 | **ESPHome Devices** | ESPHome options, including the polling interval. |
 | **Zigbee Devices** | The coordinator, the pairing wizard and per-device diagnostics. The **📖 How Zigbee works** button opens the full guide on the Help page. |
 | **Weather** | An **OpenWeatherMap API key** of your own (free at openweathermap.org), your **home location** (a city name or zip code) and **units** (imperial or metric). It powers the Home page's **Weather** tile and the *"what's the weather"* and forecast voice commands ([chapter 22](22-home.md#weather)). Other places are added on the Weather tile itself. |
+| **Home Assistant (MQTT)** | Shows your tanks in Home Assistant and lets it control the things you choose. A setup guide, your Home Assistant page, what to share, what it may control, and thermometers from your broker. A Pro feature, and only on the computer or phone that runs Aquatic Sentinel. See [chapter 24](24-home-assistant.md). |
 | **Advanced / Debug** | Tuya API usage, to see how many cloud calls you're making. |
 
 ---
@@ -86,12 +87,12 @@ Shows your plan — **Aquatic Sentinel Pro**, unlocked free during the beta — 
 
 | Section | What it does |
 |---|---|
-| **Startup** | **Start with Windows** (or *Start with Linux*) — on by default, because schedules, automations and leak alarms only run while the app is open. **Start minimised** opens it to the taskbar instead of showing the window; monitoring runs either way. Switching it off in Windows' own Startup list is respected, and uninstalling removes the entry. |
+| **Startup** | **Start with Windows** (or *Start with Linux*) — on by default, because schedules, automations and leak alarms only run while the app is open. **Start minimised** opens it to the taskbar instead of showing the window; monitoring runs either way. Switching it off in Windows' own Startup list is respected, and uninstalling removes the entry. On a **Macintosh** the switch is called **Open at Login** and is **off** until you turn it on; if macOS asks for your approval, open **System Settings → General → Login Items** and switch Aquatic Sentinel on there. |
 | **Platform notes** | Appears only when something works differently on your system — see below. |
 | **Debug logging** | **Write debug log to file** saves the app's diagnostic output (secrets masked) so you can read it or send it to us. It keeps about ten days of history. |
 | **Remote support** | **Launch Quick Assist** (Windows) lets someone from support see your screen; a code appears for you to share. |
 | **Database and backup** | See [Backup and your data](19-backup-and-data.md). |
-| **Remote access** | The tunnel: temporary or permanent, auto-start and the setup wizard — [chapter 16](16-remote-access.md). |
+| **Remote access** | The tunnel: temporary or permanent, auto-start, the setup wizard, and a button that downloads the free program it needs — [chapter 16](16-remote-access.md). |
 | **Who can connect** | Pairing for remote devices — [chapter 16](16-remote-access.md#pairing-choosing-who-can-connect). |
 | **Camera** | Two switches, both off by default: whether remote viewers may **start and control the tank camera** ([chapter 16](16-remote-access.md#the-tank-camera-over-remote-access)), and whether they may **watch Tuya cameras (Live view)** ([chapter 16](16-remote-access.md#tuya-cameras-over-remote-access)). |
 | **About** | Version and what the app is built with. |
@@ -103,7 +104,7 @@ This section tells you the things that **don't** work the way you'd expect on yo
 - **Linux on Wayland (the default on most new installs):** apps can't register global hotkeys, so **Ctrl+Shift+S**, **Ctrl+Shift+A** and **Ctrl+R** don't fire while the app is in the background. Use the on-screen **Silence** button, which works everywhere — or log in with *Xorg*. Shortcuts that work inside the window keep working.
 - **No desktop keyring:** saved API keys are stored unencrypted, and the page says so.
 - **Firewall advice** in the device-discovery help names the right thing: *ufw* or *firewalld* if you have one enabled (most desktop Linux installs do not) instead of Windows Firewall.
-- On Linux, offline speech *recognition* is a Windows feature; the assistant listens through your AI provider instead.
+- Offline speech *recognition* is a Windows feature. On Linux and on a Macintosh the assistant listens through your AI provider instead.
 
 ---
 

@@ -8,7 +8,9 @@ This chapter takes you from download to your first tank, with a tour of the scre
 
 ## Install Aquatic Sentinel
 
-Aquatic Sentinel runs on **Windows**, **Linux** and **Android**. Pick the one that suits the computer or phone you want to leave running — it is the one that does the work (schedules, alarms, device control). Everything else, including a Mac or an iPhone, can use it through a web browser.
+Aquatic Sentinel runs on **Windows**, **Macintosh**, **Linux** and **Android**. Pick the one that suits the computer or phone you want to leave running — it is the one that does the work (schedules, alarms, device control). Everything else, including an iPhone or iPad, can use it through a web browser.
+
+**Already using Aquatic Sentinel?** Install the new version over the old one. Your tanks, devices and settings are kept.
 
 All downloads are on the releases page: **<https://github.com/Aquaman-TSH/aquasentinel-releases/releases>**. The newest release is at the top.
 
@@ -20,7 +22,7 @@ All downloads are on the releases page: **<https://github.com/Aquaman-TSH/aquase
 1. Download **`AquaSentinel-Setup-<version>.exe`** from the newest release.
 2. Run it. The first time, Windows SmartScreen may show **"Windows protected your PC"**. This appears because the installer isn't code-signed yet, not because of anything Windows found in the file. Click **More info**, then **Run anyway**.
 3. Choose an install folder (the default is fine). The installer adds a desktop shortcut and a Start Menu entry.
-4. Start **Aquatic Sentinel**.
+4. Open **AquaticSentinel**.
 
 Requirements: Windows 10 or 11 (64-bit), 4 GB of memory (8 GB recommended) and about 300 MB of disk space.
 
@@ -28,22 +30,49 @@ After the first install, **updates install themselves** — you will be asked to
 
 ### Linux
 
-1. Download **`AquaSentinel-<version>-x86_64.AppImage`**.
-2. Make it executable (right-click → **Properties** → **Allow executing file as program**, or `chmod +x` in a terminal) and double-click it.
-3. Keep the file somewhere you own, such as `~/Applications` — the app updates itself by replacing that file.
+1. Download **`AquaSentinel-<version>-x86_64.AppImage`** and move it to a folder you own, such as `Applications` in your home folder. The app updates itself by replacing this file, so keep it there.
+2. Right-click the file, choose **Properties**, and turn on **Allow executing file as program**. Some systems call it **Executable as Program**.
+3. Double-click the file to open Aquatic Sentinel.
+
+**Nothing happens when you open it?** Ubuntu 22.04 and newer may be missing a small helper that AppImage files need. Open a terminal, run `sudo apt install libfuse2` (on Ubuntu 24.04 or newer, `sudo apt install libfuse2t64`), and open the file again.
 
 It runs on 64-bit Intel/AMD systems with Ubuntu 22.04 or newer, and distributions built on it. Some desktops ask you to confirm the first run because the file isn't signed. See [Platform differences on Linux](18-settings.md#platform-notes) for what works differently (Wayland, keyrings, firewalls).
 
 > [!TIP]
 > **A Linux machine that stays on, with no screen?** There is also a **Linux server** preview — the same app as a background service that you open in a web browser, with packages for Intel/AMD and Raspberry Pi. See [chapter 23](23-linux-server.md).
 
+### Macintosh
+
+This is our first Macintosh version. It has been tested, but we would like more testing, so please try it and [tell us how it goes](20-troubleshooting.md#reporting-a-bug).
+
+**Which file do I need?** Choose **Apple menu → About This Mac**. If it lists an Apple chip, such as M1 or M2, download the Apple Silicon file (**`AquaSentinel-<version>-arm64.dmg`**). If it lists an Intel processor, download the Intel file (**`AquaSentinel-<version>-x64.dmg`**). You need macOS 13 or newer.
+
+The app isn't signed with Apple yet, so macOS asks you to allow it. You only need to do this once:
+
+1. Open the `.dmg` file and drag **AquaticSentinel** to **Applications**.
+2. In **Applications**, right-click **AquaticSentinel** and choose **Open**, then **Open** again.
+3. If macOS still blocks it, open **System Settings → Privacy & Security**, scroll down, and choose **Open Anyway**.
+
+If macOS says the app is damaged, don't worry: it is only reacting to the missing signature. Open Terminal, run `xattr -cr /Applications/AquaticSentinel.app`, and open the app again.
+
+What is different on a Macintosh:
+
+- **Closing the window doesn't stop it.** The red button (or **⌘W**) only hides the window, and monitoring continues. Click the Dock icon to bring the window back. To quit, press **⌘Q**.
+- **The menu bar** at the top of the screen has the usual menus. **Settings…** is under the **Aquatic Sentinel** menu, and **View → Dashboard** takes you home.
+- **Alarms bounce the Dock icon** until you look at the app.
+- **You choose whether it opens when you sign in.** Turn on **Open at Login** in **Settings → System → Startup**. It is off until you do.
+- **It doesn't update by itself.** When a new version comes out, download the newer `.dmg` and install it over the old one.
+- **Shortcuts use ⌘** where this manual says Ctrl. See [Keyboard shortcuts](#keyboard-shortcuts).
+
+We have not tested these yet, and would especially like your feedback on them: the Apple Silicon version, Bluetooth devices, the microphone and camera, and finding Tuya devices on your network.
+
 ### Android
 
 An old Android phone or tablet makes an excellent always-on tank controller. The whole app runs on the phone. See [chapter 17](17-android.md) for installation, setup and tips.
 
-### Mac and iPhone
+### iPhone and iPad
 
-Aquatic Sentinel doesn't run as a server on these yet, but you can use it from a web browser on them while a Windows, Linux or Android copy is running — see [Remote access and your phone](16-remote-access.md).
+Aquatic Sentinel doesn't run on these, but you can use it from their web browser while another computer or phone runs it — see [Remote access and your phone](16-remote-access.md).
 
 ---
 
@@ -72,11 +101,11 @@ The **BETA** and **PRO** badges at the top of the left menu mean exactly what th
 
 ### Starts with your computer
 
-An aquarium monitor only protects your tank while it is running, so by default Aquatic Sentinel **starts when you sign in** (Windows) and keeps going in the background. You can turn this off, or have it start minimised, in **Settings → System → Startup**.
+An aquarium monitor only protects your tank while it is running, so on Windows and Linux Aquatic Sentinel **starts when you sign in** and keeps going in the background. You can turn this off, or have it start minimized, in **Settings → System → Startup**. On a Macintosh it is off until you turn it on there.
 
 ### Where your data lives
 
-Everything is stored **on your own computer** in a single database file — nothing is uploaded unless you switch on a service that needs the internet (the AI assistant, Tuya cloud control, weather, remote access). On Windows the file is `%APPDATA%\aquaticsentinel\aquaticsentinel.db`. See [Backup and your data](19-backup-and-data.md).
+Everything is stored **on your own computer** in a single database file — nothing is uploaded unless you switch on a service that needs the internet (the AI assistant, Tuya cloud control, weather, remote access). On Windows the file is `%APPDATA%\aquaticsentinel\aquaticsentinel.db`, and on a Macintosh `~/Library/Application Support/aquaticsentinel/aquaticsentinel.db`. See [Backup and your data](19-backup-and-data.md).
 
 ---
 
@@ -147,7 +176,7 @@ Aquatic Sentinel has four kinds of built-in help, from quickest to deepest:
 
 1. **The ? button** on every page opens a side panel with tips written for that page.
 2. **The ✨ Helper** is the glowing button in the corner of every page. Ask it in your own words — *"How do I log a water test?"*, *"Why is my device offline?"* — and it answers for the page you're on, points you to the right place, or drafts an automation for you to approve. Each page offers one-tap starter questions. It never changes anything without you confirming. You can drag it out of the way, and it remembers where you left it. Its **Quick help** list — *"My fish look sick"* and the common water problems — works **without an AI key**, and so does a typed question about them. (Everything else uses your AI key — see [chapter 13](13-ai.md#the-helper).)
-3. **Help & About** (bottom of the left menu) describes every feature, answers common questions and lists known issues.
+3. **Help & About** (bottom of the left menu) describes every feature, answers common questions and lists known issues. It also has a button that opens this manual.
 4. **The narrated video tour** — on the Help page and at the end of the setup wizard.
 
 ![The Helper panel](images/helper-panel.png)
@@ -181,6 +210,9 @@ Press **?** anywhere (outside a text box) to see the cheat sheet.
 
 > [!NOTE]
 > **Ctrl+1 to Ctrl+9 count from the full menu, not the menu you see.** In order they open Dashboard, My Tanks, Parameters, Health, Journal, PAR Mapping, Devices, Power and Maintenance — so in Simple View **Ctrl+4 to Ctrl+8 still open Health, Journal, PAR Mapping, Devices and Power**, even though the menu leaves them out. The cheat sheet says so in Simple View.
+
+> [!NOTE]
+> **On a Macintosh, use ⌘ instead of Ctrl** — for example **⇧⌘S** to silence alarms and **⌘,** for Settings. The one exception is adding a maintenance task: that is **⌃M** (Control+M), because ⌘M minimizes the window. The cheat sheet shows the right keys.
 
 > [!NOTE]
 > Three shortcuts — **Ctrl+Shift+A**, **Ctrl+Shift+S** and **Ctrl+R** — are system-wide hotkeys, which some Linux desktops (those using *Wayland*) don't allow. Where that applies, the app hides them and shows an on-screen **Silence** button instead. All the others keep working.

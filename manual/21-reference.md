@@ -43,10 +43,13 @@ Aquatic Sentinel is **hardware-agnostic**: it works with equipment you already o
 | **Magic Home / Zengge** | RGB and white LED controllers | Local network |
 | **Govee** | WiFi leak sensors (some models only report to the Govee app) | Cloud |
 | **ESPHome** | DIY ESP32 / ESP8266 sensors and switches with the web server enabled | Local network |
+| **[Aquatic Sentinel Controller](25-controller.md)** | Our own controller on a Cheap Yellow Display (CYD) board, model ESP32-2432S028R; for monitoring for now | Local network |
 | **Bluetooth (BLE)** | YINMIK BLE-C600 7-in-1 water-quality meter; single-colour LED controllers; the **Bluetooth fallback** for Tuya plugs | Bluetooth (Windows desktop) |
 | **Zigbee** | The ZG-109TDS TDS / EC / temperature probe, via a USB coordinator | Built-in radio (desktop) |
 | **Seachem / AquaVitro Sentia** | The Sentia doser | Cloud |
 | **CoralVue Hydros** | Hydros controllers (preview) | Cloud |
+
+Using Home Assistant? Aquatic Sentinel can share your tanks and sensors with it over MQTT ([chapter 24](24-home-assistant.md)).
 
 A **door lock** card shows whether the lock is locked or unlocked and nothing more: Aquatic Sentinel does not lock or unlock doors. The lock and thermostat profiles have not yet been tried on real hardware ([chapter 22](22-home.md#what-is-still-being-proven)).
 
@@ -63,6 +66,8 @@ The [Linux server](23-linux-server.md) runs on **64-bit Intel/AMD** machines and
 | **6666 / 6667** (UDP, local network) | Tuya devices announcing themselves, so the app can find their address |
 | **9999** (TCP/UDP) and **80** (TCP), **20002** (UDP) — local network | Kasa / TP-Link plugs: older firmware answers on 9999; newer firmware (KLAP) on port 80 |
 | **5577** (TCP/UDP, local network) | Magic Home / Zengge controllers |
+| **1883** or **8883** (TCP, to your MQTT broker) | Home Assistant, if you turn it on: 1883 is the usual port, 8883 the usual one for an encrypted connection |
+| **8123** (TCP, to your Home Assistant) | Making and updating your [Home Assistant page](24-home-assistant.md#your-home-assistant-page) |
 | **443** (HTTPS, outbound) | The AI provider you chose, the Tuya cloud, weather, Cloudflare Tunnel |
 
 ---
@@ -89,6 +94,9 @@ The [Linux server](23-linux-server.md) runs on **64-bit Intel/AMD** machines and
 | **Smart Life sign-in** | Connecting Tuya by scanning a QR code with the Smart Life app, instead of creating a Tuya developer account — [chapter 9](09-devices.md#sign-in-with-smart-life). |
 | **Quick help** | The ✨ Helper's list of everyday fish and water problems. It is written text that needs no AI key — [chapter 13](13-ai.md#the-helper). |
 | **Linux server** | The app as a background service on a Linux machine that stays on, used from a web browser — [chapter 23](23-linux-server.md). |
+| **Home Assistant** | A separate, free program that runs a smart home. Aquatic Sentinel can connect to it — [chapter 24](24-home-assistant.md). |
+| **MQTT / broker** | MQTT is how Aquatic Sentinel and Home Assistant talk. The broker is the small program that passes the messages between them. |
+| **CYD** | The Cheap Yellow Display, the inexpensive touchscreen board that the [Aquatic Sentinel Controller](25-controller.md) runs on. |
 | **Pairing** | Approving a phone for [remote access](16-remote-access.md) by scanning a QR code. |
 | **Prerelease / beta** | Every build so far is a beta: complete enough to use, still changing. All Pro features are unlocked free while it lasts. |
 

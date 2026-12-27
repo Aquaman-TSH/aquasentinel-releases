@@ -2,7 +2,7 @@
 
 Most problems have a short fix. This chapter is organised by what you're seeing; if yours isn't here, the last section shows how to report it in under a minute.
 
-**In this chapter:** [Starting the app](#starting-the-app) · [Finding a page](#finding-a-page) · [Devices](#devices) · [Schedules and automations](#schedules-and-automations) · [Readings](#readings) · [AI](#ai) · [Phone and remote access](#phone-and-remote-access) · [Your data](#your-data) · [Known issues](#known-issues-in-this-version) · [Reporting a bug](#reporting-a-bug) · [Questions people ask](#questions-people-ask)
+**In this chapter:** [Starting the app](#starting-the-app) · [Finding a page](#finding-a-page) · [Devices](#devices) · [Schedules and automations](#schedules-and-automations) · [Readings](#readings) · [AI](#ai) · [Phone and remote access](#phone-and-remote-access) · [Home Assistant](#home-assistant) · [The Aquatic Sentinel Controller](#the-aquatic-sentinel-controller) · [Your data](#your-data) · [Known issues](#known-issues-in-this-version) · [Reporting a bug](#reporting-a-bug) · [Questions people ask](#questions-people-ask)
 
 ---
 
@@ -12,7 +12,16 @@ Most problems have a short fix. This chapter is organised by what you're seeing;
 The installer isn't code-signed yet, so SmartScreen asks first. Click **More info**, then **Run anyway**. The warning is about the missing signature, not about anything found in the file.
 
 **On Linux, a dialog asks me to confirm the first run.**
-Same reason — the AppImage isn't signed. Confirm once and it won't ask again. If it doesn't start at all, check that the file is marked executable.
+Same reason — the AppImage isn't signed. Confirm once and it won't ask again.
+
+**On Linux, nothing happens when I open the file.**
+First check that the file is allowed to run: right-click it, choose **Properties**, and turn on **Allow executing file as program**. If it still doesn't open, your system may be missing a small helper that AppImage files need. Open a terminal, run `sudo apt install libfuse2` (on Ubuntu 24.04 or newer, `sudo apt install libfuse2t64`), and open the file again.
+
+**On a Macintosh, macOS won't open the app, or says it is damaged.**
+The app isn't signed with Apple yet. In **Applications**, right-click **AquaticSentinel**, choose **Open**, then **Open** again. If it is still blocked, open **System Settings → Privacy & Security**, scroll down, and choose **Open Anyway**. If macOS says the app is damaged, open Terminal, run `xattr -cr /Applications/AquaticSentinel.app`, and open the app again.
+
+**On a Macintosh, I closed the window. Is it still running?**
+Yes. The red button only hides the window, and monitoring continues. Click the Dock icon to bring it back, or press **⌘Q** to quit.
 
 **A message says Aquatic Sentinel can't start because a port is busy.**
 This almost always means a second copy is already running — perhaps minimised, since the app starts with your computer. Find it in the taskbar (or Task Manager) and close it, then start again.
@@ -69,6 +78,9 @@ If you use the developer-account route, make sure your Smart Life account is lin
 **A device "connects but doesn't work".**
 That is almost always the wrong protocol version. In the device form, press **🔍 Diagnose** under *Advanced*: it tries every version against the device and picks the one that returns the most real data.
 
+**My Tuya devices behave strangely: they go offline, or ignore a command.**
+Close the Tuya or Smart Life app on your phone when you aren't using it. Leaving it open while Aquatic Sentinel is running can cause conflicts. Take care with Google Home, too: it may interfere, or turn devices on or off incorrectly.
+
 **A Kasa plug on firmware 1.1.1 won't connect.**
 In the Kasa app, turn on **Me → Settings → Third-Party Compatibility**. It doesn't apply instantly — allow a few minutes. TP-Link warns that this setting can reopen older weaknesses, so anything on your home network can then switch the plug.
 
@@ -91,7 +103,7 @@ CoralVue Hydros support is still a **preview**, validated against a simulator bu
 **A schedule or automation didn't run.**
 They run **inside Aquatic Sentinel**, so the app must be running at the time:
 
-- Check **Settings → System → Startup** — *Start with Windows* (or Linux) should be on, so the app is back after a reboot.
+- Check **Settings → System → Startup** — *Start with Windows* (or Linux) should be on, so the app is back after a reboot. On a Macintosh the switch is *Open at Login*, and it is off until you turn it on.
 - On a **phone**, make sure battery optimisation is off for the app and the phone is plugged in ([chapter 17](17-android.md#setup-tips-keep-it-alive-overnight)).
 - Check the **Settings → Automation → Enable Automation Engine** master switch is on.
 - Open **Schedules → History** or the automation's own **History** to see whether it fired and what happened.
@@ -109,7 +121,10 @@ Every probe reading passes a check before it is stored. A value or a jump that c
 It shouldn't: every tile shows the latest value of *its own* parameter, with how long ago it was measured, even if a probe logged something newer. If you see otherwise, please [report it](#reporting-a-bug).
 
 **My nitrate estimate is off.**
-It's a rough cross-check from a conductivity ratio, not a measurement — see [Parameters → Nitrate estimate](04-parameters.md#nitrate-estimate). Test directly before acting on it.
+It's a rough cross-check from a conductivity ratio, not a measurement — see [Parameters → Nitrate estimate](04-parameters.md#nitrate-estimate). Press **Suggest** once for each tank, and the estimate follows your tests as you log them. Test directly before acting on it.
+
+**The nitrate estimate on the tank page is just a dash.**
+The last EC reading is more than two days old, so there is nothing recent to estimate from. The page says how old the reading is. A new EC reading brings the estimate back.
 
 ---
 
@@ -134,6 +149,9 @@ Searching the web is only free with Gemini on an older Google account; see the n
 **My phone can't open the app by its address on my home Wi-Fi.**
 That is expected: the built-in web server answers **only on the computer that runs it** (`http://localhost:3480`), so another device on your Wi-Fi can't open `http://<address>:3480`, and no firewall setting changes that. Use [remote access](16-remote-access.md) to reach it from your phone, at home or away. The one exception is the Linux server with LAN access turned on ([chapter 23](23-linux-server.md)).
 
+**Remote Access says cloudflared is not on this computer.**
+Press **Download it for me**, then start remote access again ([chapter 16](16-remote-access.md#turning-it-on)).
+
 **Watching a Tuya camera from my phone doesn't work.**
 It is off until you turn on **Settings → System → Camera → Let remote viewers watch Tuya cameras (Live view)**, and it needs the Smart Life sign-in on the computer ([chapter 16](16-remote-access.md#tuya-cameras-over-remote-access)).
 
@@ -145,6 +163,44 @@ It may have been removed from **Settings → System → Who Can Connect**, or *R
 
 **The camera won't start on my phone.**
 Browsers only allow the camera on a secure connection: use `http://localhost:3480` on the phone itself, or the `https://` remote link — not `http://` with an IP number.
+
+---
+
+## Home Assistant
+
+**It says "Cannot connect".**
+Read the reason next to it. Check the broker's address, user name and password, and that the broker is running. **Save and test connection** tries again.
+
+**It says "Connected", but my tanks aren't in Home Assistant.**
+Aquatic Sentinel has reached the broker, but Home Assistant isn't using it yet. In Home Assistant, open **Settings → Devices & services** and check that **MQTT** is in the list and shows no error. If you run your own broker, both must use the same one.
+
+**Everything shows as "unavailable" in Home Assistant.**
+Aquatic Sentinel is closed or restarting, or the connection is turned off. It comes back by itself. A single reading that shows as unavailable is old, or comes from a probe that looks faulty.
+
+**A plug or light has no switch in Home Assistant.**
+Nothing can be controlled until you tick it under **What to let Home Assistant control**. If it is ticked but isn't on your page, press **Update my page**. Only Tuya / Smart Life plugs, strips and lights can be controlled.
+
+**A plug I switched by hand still shows the old state.**
+It usually catches up in less than a minute. If the plug works only through Tuya's cloud and you haven't signed in with Smart Life, it can take up to 15 minutes.
+
+**I want to begin again.**
+Press **Start over** at the bottom of the section. Your tanks and devices in Aquatic Sentinel are not touched ([chapter 24](24-home-assistant.md#turning-it-off-or-starting-over)).
+
+---
+
+## The Aquatic Sentinel Controller
+
+**The screen is blank or scrambled after I installed the firmware.**
+Install the other firmware file. There are two versions of the board, and each one needs its own ([chapter 25](25-controller.md#setting-it-up)).
+
+**The app can't reach the controller.**
+Check that it is switched on and connected to your Wi-Fi, and that the address on its card is the one its screen shows. Press **Edit** on the card to change it.
+
+**Feed mode and Maintenance are grayed out.**
+The controller is set to monitor only. Those two pause equipment, and there is no equipment to pause.
+
+**A reading shows `--`, or something else isn't right.**
+The last section of the [parts and wiring guide](https://github.com/Aquaman-TSH/aquasentinel-releases/blob/main/controller.md) goes through it, symptom by symptom.
 
 ---
 
@@ -162,6 +218,13 @@ Browsers only allow the camera on a secure connection: use `http://localhost:348
 
 Things we know about and are working on, so you don't have to wonder whether it is you:
 
+- **Close the Tuya or Smart Life app on your phone when you aren't using it.** Leaving it open while Aquatic Sentinel is running can cause conflicts and strange behavior. Take care with Google Home at the same time, too: it may interfere, or turn devices on or off incorrectly.
+- **Home Assistant: start with a lamp.** Sprinkler valves and a garage door relay have been tested on real devices. Plugs, lights, light colors, sprinkler controllers with more than one zone, a sprinkler left running while the app is closed, and long-term use of a shared thermometer have not been tested on real devices yet. Try a lamp first, not a pump or a heater.
+- **ESPHome sensors don't appear in Home Assistant yet.** They work as usual in Aquatic Sentinel. Zigbee, Bluetooth and the Tuya devices you choose do appear.
+- **Aquatic Sentinel Controller:** use it for monitoring for now. Equipment control has not been tested with a real relay board yet.
+- **Macintosh:** the Apple Silicon version, Bluetooth devices, the microphone and camera, and finding Tuya devices on your network have not been tested yet.
+- **Linux desktop app: quit Aquatic Sentinel before you sign out or shut down.** If the computer closes it during the first five minutes after you open it, anything you entered in that time may not be saved. The Linux server is not affected.
+- **Bluetooth LED lights and Zigbee devices** have not been retested since version 3.83. If yours stops working, please tell us.
 - **New and still being proven on real devices:** the [Home page](22-home.md#what-is-still-being-proven) with a real garage relay, door sensor and sprinkler, the Rows layout, the Weather tile with a real key and the Family Health reminders; and the **lock** and **Thermostat** cards, which have never been tried on a real lock or radiator valve.
 - **Weather** needs your own OpenWeatherMap key, and its alerts cover **US places only**.
 - **Stock prices** on the Financial tile come from an unofficial public source and can be delayed or stop working; **coupon codes** are never checked.
@@ -170,7 +233,7 @@ Things we know about and are working on, so you don't have to wonder whether it 
 - **Bluetooth fallback:** Windows only, on/off only, and it fails while another device's Bluetooth is linked to the plug.
 - **Linux server preview:** the Raspberry Pi packages have never run on a real Raspberry Pi, SD-card wear is not measured, LAN sign-in has not been tried from a second real device, and the server's own Remote Access link has not been seen working end to end ([chapter 23](23-linux-server.md)).
 - **Sentia doser:** the weekday schedule may land a day off. **Hydros** support is still a preview.
-- **The Windows and Linux installers aren't code-signed**, so Windows SmartScreen may warn you.
+- **The Windows, Macintosh and Linux downloads aren't code-signed yet**, so your computer may warn you the first time you open one.
 
 The in-app **Help & About** page keeps the current list.
 
@@ -201,9 +264,13 @@ More ways to get help:
 
 **Do I have to pay for the AI?** No. Aquatic Sentinel is free, the AI features are free on every plan, and Google Gemini gives you a free key. You can use a paid key if you prefer.
 
-**Does it need to stay running?** Yes — schedules, automations, alarms and sensor polling all run inside the app, which is why it starts with your computer by default. An old phone left plugged in is an ideal always-on host.
+**Does it need to stay running?** Yes — schedules, automations, alarms and sensor polling all run inside the app, which is why it starts with your computer by default on Windows and Linux (on a Macintosh, turn on **Open at Login**). An old phone left plugged in is an ideal always-on host.
 
-**Can I use it on a Mac or iPhone?** As a browser client, yes, while a Windows, Linux or Android copy is running. See [chapter 16](16-remote-access.md).
+**Can I use it on a Macintosh?** Yes, there is a Macintosh version now. See [chapter 1](01-getting-started.md#macintosh).
+
+**Can I use it on an iPhone or iPad?** Yes, in its web browser, while another computer or phone runs Aquatic Sentinel. See [chapter 16](16-remote-access.md).
+
+**Do I need Home Assistant?** No. Aquatic Sentinel does everything in this manual without it. If you already use it, [chapter 24](24-home-assistant.md) shows how to see your tanks there.
 
 **Does it work without the internet?** Yes for logging, charts, schedules, automations, scenes, timers and devices in local mode. You need the internet for the AI, weather, Tuya cloud devices and remote access.
 

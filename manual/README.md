@@ -1,12 +1,12 @@
 # Aquatic Sentinel — User Manual
 
-**For version 1.6.0-beta.3.84.5** · [Download the latest release](https://github.com/Aquaman-TSH/aquasentinel-releases/releases) · [Join the Beta Discord](https://discord.gg/AhDD86t4m2)
+**For version 1.6.0-beta.3.85.2** · [Download the latest release](https://github.com/Aquaman-TSH/aquasentinel-releases/releases) · [Join the Beta Discord](https://discord.gg/AhDD86t4m2)
 
-> **Still on an older version?** The previous manual, written for 3.82.21 (it also covers 3.83), is kept here: **[User manual for 3.82.21](../manual-archive/3.82.21/README.md)**.
+> **Still on an older version?** The previous manual, written for 3.84.5, is kept here: **[User manual for 3.84.5](../manual-archive/3.84.5/README.md)**.
 
 ![The Dashboard](images/dashboard.png)
 
-Aquatic Sentinel looks after your aquariums so you can enjoy them. It keeps your water tests, livestock, equipment and chores in one place; controls the smart plugs, lights and sensors you already own; watches your readings and warns you *before* a small drift becomes a loss; and answers your questions with an AI advisor that knows your tanks. It runs on Windows, Linux (as a desktop app, or as a background server) or an Android phone, keeps your data on your own computer, and during the beta every feature is unlocked and free.
+Aquatic Sentinel looks after your aquariums so you can enjoy them. It keeps your water tests, livestock, equipment and chores in one place; controls the smart plugs, lights and sensors you already own; watches your readings and warns you *before* a small drift becomes a loss; and answers your questions with an AI advisor that knows your tanks. It runs on Windows, Macintosh, Linux (as a desktop app, or as a background server) or an Android phone, keeps your data on your own computer, and during the beta every feature is unlocked and free.
 
 This manual walks through all of it, one page of the app at a time.
 
@@ -14,7 +14,7 @@ This manual walks through all of it, one page of the app at a time.
 
 ## New to Aquatic Sentinel? Start here
 
-1. **[Install it and meet the screen](01-getting-started.md)** — Windows, Linux or Android, and a tour of the left menu.
+1. **[Install it and meet the screen](01-getting-started.md)** — Windows, Macintosh, Linux or Android, and a tour of the left menu.
 2. **[Add your first tank](03-tanks.md#adding-a-tank)** and **[log a water test](04-parameters.md#logging-a-test)**. Worried about a fish? **[Problems & Diseases](15-library.md#problems--diseases)** starts with the water.
 3. **[Set up the free AI](13-ai.md#set-up-your-ai)** — a Google Gemini key takes about three minutes and costs nothing.
 4. **[Sign in with Smart Life and add a smart plug](09-devices.md#connecting-tuya)** and put it on a **[schedule](11-scenes-schedules-timers.md#schedules)**. (Simple View hides the Devices page until you choose [Advanced View](01-getting-started.md#simple-view-and-advanced-view).)
@@ -43,6 +43,7 @@ This manual walks through all of it, one page of the app at a time.
 | **[10. Power](10-power.md)** | Energy use and cost, live and over time. |
 | **[11. Scenes, schedules and timers](11-scenes-schedules-timers.md)** | One-tap scenes, daily schedules, countdown timers and alarms. |
 | **[12. Automations](12-automations.md)** | Rules that react to your water and your devices. |
+| **[25. The Aquatic Sentinel Controller](25-controller.md)** | Our own smart aquarium controller: a touchscreen that measures, charts and warns you, with its own card in the app. |
 
 ### Help from the app
 | | |
@@ -62,6 +63,7 @@ This manual walks through all of it, one page of the app at a time.
 | | |
 |---|---|
 | **[22. Home](22-home.md)** | A page of tiles for the house: garage door, door sensors, sprinklers, weather, security and household helpers. |
+| **[24. Home Assistant](24-home-assistant.md)** | See your tanks in Home Assistant, and choose what it can control. |
 
 ### Settings, safety and support
 | | |
@@ -93,6 +95,9 @@ This manual walks through all of it, one page of the app at a time.
 | Look after the garage door, sprinklers and weather | [Home](22-home.md) |
 | Find out what's wrong with my water or my fish | [Problems & Diseases](15-library.md#problems--diseases) · [Quick help](13-ai.md#the-helper) |
 | Run it on a Linux machine with no screen | [The Linux server](23-linux-server.md) |
+| Run it on my Macintosh | [Macintosh](01-getting-started.md#macintosh) |
+| See my tanks in Home Assistant | [Home Assistant](24-home-assistant.md) |
+| Build my own aquarium controller | [The Aquatic Sentinel Controller](25-controller.md) |
 | Ask what's wrong with a sick fish | [AI photo diagnosis](15-library.md#ai-photo-diagnosis) · [Assistant](13-ai.md) |
 | Log a water test without typing | [Test-vial reader](04-parameters.md#logging-a-test) · [Voice](14-voice.md) |
 | Find out how much my equipment costs to run | [Power](10-power.md) |
@@ -101,7 +106,17 @@ This manual walks through all of it, one page of the app at a time.
 
 ---
 
-## What's new in 3.84
+## What's new in 3.85
+
+- **Home Assistant.** See your tanks, readings and alerts in Home Assistant, on a page Aquatic Sentinel makes for you, and control the plugs, lights, scenes and sprinklers you choose. It connects over MQTT, on your own network. → [Chapter 24](24-home-assistant.md)
+- **The Aquatic Sentinel Controller.** Our first ever smart aquarium controller, built on an inexpensive touchscreen board, with its own card and graphs in the app. → [Chapter 25](25-controller.md)
+- **Aquatic Sentinel for Macintosh.** Our first Macintosh version, for Intel and Apple Silicon. → [Macintosh](01-getting-started.md#macintosh)
+- **Nitrate estimates follow your tests again,** and there is no estimate from an EC reading more than two days old. Press **Suggest** once for each tank to get going. → [Nitrate estimate](04-parameters.md#nitrate-estimate)
+- **Remote Access is easier to set up:** press **Download it for me** instead of installing cloudflared yourself. → [Turning it on](16-remote-access.md#turning-it-on)
+- **Smarter with ESPHome devices.** Automations now notice when an ESPHome switch or light turns on, and temperatures use the unit you chose. → [ESPHome](09-devices.md#esphome)
+- **Clearer device forms, and calmer outages.** The ESPHome and Kasa forms show you what is missing, and a Tuya outage no longer looks like everything turned off. → [Devices](09-devices.md)
+
+## Also new in 3.84
 
 - **A Home page** for the rest of the house — garage door, door sensors, sprinklers, weather, security, and Shopping, Financial and Family Health helpers. → [Chapter 22](22-home.md)
 - **Simple View and Advanced View** of the menu: a fresh install starts with a shorter menu; everyone already set up keeps the whole one. → [Simple View](01-getting-started.md#simple-view-and-advanced-view)
@@ -117,7 +132,7 @@ This manual walks through all of it, one page of the app at a time.
 - **Tuya cameras** with Live view and recording, **door and window sensors**, and **Bluetooth fallback** for plugs. → [Cameras](09-devices.md#tuya-cameras) · [Door sensors](09-devices.md#door-and-window-sensors) · [Bluetooth fallback](09-devices.md#bluetooth-fallback-when-the-router-dies)
 - **Dashboard → My Cameras**, a **Power draw** trigger for automations and a **Sensor Calibrated** line on the Parameters charts. → [My Cameras](02-dashboard.md#my-cameras)
 
-Both releases are new enough that parts have not yet been tried on real hardware. Each chapter says so where it applies.
+These releases are new enough that parts have not yet been tried on real hardware. Each chapter says so where it applies.
 
 The full list is in the [release notes](https://github.com/Aquaman-TSH/aquasentinel-releases/releases).
 

@@ -8,7 +8,7 @@ Your tanks, tests, photos and settings are valuable — years of history, for so
 
 ## Where your data lives
 
-Everything is stored in **one database file**, `aquaticsentinel.db`, in the app's data folder — on Windows, `%APPDATA%\aquaticsentinel\`. There is no account and no cloud copy unless you make one.
+Everything is stored in **one database file**, `aquaticsentinel.db`, in the app's data folder — on Windows, `%APPDATA%\aquaticsentinel\`, and on a Macintosh, `~/Library/Application Support/aquaticsentinel/`. There is no account and no cloud copy unless you make one.
 
 **Settings → System → Database and Backup** shows the database's **real file name** and where it is, and where backups go, and has an **Open Folder** button. Trust what it shows over this chapter: the folder differs by system. On a phone the data is in the app's private storage ([chapter 17](17-android.md#protecting-your-data)); on the [Linux server](23-linux-server.md) it is `/var/lib/aquasentinel`, readable only by the service's own user, and removing the package never deletes it.
 
@@ -96,6 +96,7 @@ Aquatic Sentinel is local-first. Nothing is uploaded unless you switch on someth
 - **Tuya, Kasa, Govee, Sentia and Hydros cloud control** talk to those companies' services, with the accounts you entered.
 - **Weather** asks OpenWeatherMap, with the key and location you gave.
 - **Remote access** publishes the address you set up through Cloudflare.
+- **Home Assistant** gets what you choose to share, through your own broker on your own network. It is off until you turn it on.
 - **Bug reports** send nothing by themselves — the report opens in *your* email app and you press Send.
 
 ---

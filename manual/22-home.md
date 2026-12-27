@@ -71,6 +71,9 @@ The layout button next to **Sort** steps through three looks: **Cards** (the ful
 
 ![Device control in the Rows layout](images/home-rows.png)
 
+> [!TIP]
+> **Using Home Assistant?** You can let it run a sprinkler for a set time or press the garage door button. Both are off until you allow them. See [chapter 24](24-home-assistant.md#sprinklers-and-the-garage-door).
+
 > [!NOTE]
 > A few devices, such as the garage door relay, appear as a plainer row with only the name: their live state lives in the card itself.
 
